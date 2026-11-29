@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.9] - 2026-11-30
+
+### Added
+
+- Preview which verification logs would be included in the ZIP, report directory,
+  and single HTML without writing artifacts or showing log contents.
+
+### Changed
+
+- Rebuild the report UI with Svelte `5.59.2` and the reviewed lockfile.
+
 ## [0.3.8] - 2026-11-18
 
 ### Changed

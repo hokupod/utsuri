@@ -171,12 +171,13 @@ describe("Git Marketplace Plugin distribution", () => {
 
   test("accepts the exact bounded inventory and exact CLI pin", () => {
     const root = fixtureRoot();
+    const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
     const result = verifyPluginDistribution({ root });
     expect(result).toMatchObject({
       pluginId: "utsuri@utsuri",
-      pluginVersion: "0.3.8",
+      pluginVersion: version,
       packageName: "@utsu-ri/cli",
-      cliVersion: "0.3.8",
+      cliVersion: version,
       sourcePath: "./plugins/utsuri"
     });
   });
