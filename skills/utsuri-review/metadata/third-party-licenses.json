@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.2",
-  "dependencyBaselineSha256": "846949c29dfda08c41b5f3e8c9346ae628599c774ed7e018801a4d0420429fb0",
-  "productionDependencySha256": "a0555fe12a0e995be2cbe5fd59590e965f8cfe43b7885aca226ea9a56260db58",
+  "dependencyBaselineSha256": "62ed13dc1fbc39ca83b50df6bef22a9b00933653bba023d0cf26861ce558e2a7",
+  "productionDependencySha256": "7a5c6a227c376d3255c542010e2764e69adfe15f49ba6885c4279e8c65a1b90d",
   "packages": [
     {
-      "checksum": "SHA256:42f7681e29c49c56814cc78a49f1250e38fb3d539e1da8ba5b50e73b0390c305",
+      "checksum": "SHA256:d3629505a3582bf3c7a3bef0997dfe84f5c693205987f615eab25d5b718c5940",
       "license": "AGPL-3.0-or-later",
       "name": "utsuri-workspace",
       "packageVerificationCode": null,
@@ -67,11 +67,11 @@
       "version": "8.0.0"
     },
     {
-      "checksum": "SHA512:86a3e9cfb6e548c3f1595768784d728814b35ec2a254e77693e9230af994cb00f618f3b60ddf477dc5a7abd34dd061db3590c5819f497c116bf97e7f04ba34ab",
+      "checksum": "SHA512:687bbd178e8cc7985af62881f952d931452d7b1dcf070e1a9bd307a6d734217689873fbee985ec1fde9e1324e1c02c0c90852207c4dd65cc17aa76f7c4a0f398",
       "license": "Apache-2.0",
       "name": "playwright-core",
-      "packageVerificationCode": "bb18fbc2a97f4812af8a7ab8e0ce754e6f156aed",
-      "version": "1.65.1"
+      "packageVerificationCode": "3312e7dac5e467dc91601370134591fbc1c65ee2",
+      "version": "1.65.2"
     },
     {
       "checksum": "SHA512:2ca5aa589461b2dc98a3da46be0a2bfe2be4db0f787928c4dd1195bb32c696bdcd983f1b7fb45c606cded6635d10744fe9344feab32e0c7939b78e219d3472a3",
