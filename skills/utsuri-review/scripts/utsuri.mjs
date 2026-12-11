@@ -54,9 +54,9 @@ var __toESM2 = (mod, isNodeMode, target) => (target = mod != null ? __create2(__
 ));
 var __toCommonJS2 = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
 
-// node_modules/.bun/playwright-core@1.65.1/node_modules/playwright-core/lib/bootstrap.js
+// node_modules/.bun/playwright-core@1.65.2/node_modules/playwright-core/lib/bootstrap.js
 var require_bootstrap = __commonJS2({
-  "node_modules/.bun/playwright-core@1.65.1/node_modules/playwright-core/lib/bootstrap.js"(exports2, module3) {
+  "node_modules/.bun/playwright-core@1.65.2/node_modules/playwright-core/lib/bootstrap.js"(exports2, module3) {
     "use strict";
     var __defProp3 = Object.defineProperty;
     var __getOwnPropDesc3 = Object.getOwnPropertyDescriptor;
@@ -226,9 +226,9 @@ var require_kerberos = __commonJS2({
   }
 });
 
-// node_modules/.bun/playwright-core@1.65.1/node_modules/playwright-core/lib/utilsBundle.js
+// node_modules/.bun/playwright-core@1.65.2/node_modules/playwright-core/lib/utilsBundle.js
 var require_utilsBundle = __commonJS2({
-  "node_modules/.bun/playwright-core@1.65.1/node_modules/playwright-core/lib/utilsBundle.js"(exports2, module3) {
+  "node_modules/.bun/playwright-core@1.65.2/node_modules/playwright-core/lib/utilsBundle.js"(exports2, module3) {
     "use strict";
     var __create3 = Object.create;
     var __defProp3 = Object.defineProperty;
@@ -46017,24 +46017,58 @@ ${end.comment}` : end.comment;
     var require_escape = __commonJS3({
       "node_modules/cross-spawn/lib/util/escape.js"(exports22, module22) {
         "use strict";
-        var metaCharsRegExp = /([()\][%!^"`<>&|;, *?])/g;
+        var metaCharsRegExp = /([()\][!^"`<>&|;, *?])/g;
+        var lineBreakRegExp = /[\r\n]/;
+        function assertNoLineBreaks(arg2) {
+          if (lineBreakRegExp.test(arg2)) {
+            throw new TypeError("The command and its arguments cannot contain line breaks when executed through cmd.exe");
+          }
+        }
+        function escapePercent(arg2) {
+          return arg2.replace(/%/g, "%%cd:~,%");
+        }
+        function quoteArgument(arg2, escapedQuote) {
+          let quoted = '"';
+          let backslashes = 0;
+          for (const char of arg2) {
+            if (char === "\\") {
+              backslashes += 1;
+              continue;
+            }
+            if (char === '"') {
+              quoted += "\\".repeat(backslashes * 2) + escapedQuote;
+            } else {
+              quoted += "\\".repeat(backslashes) + char;
+            }
+            backslashes = 0;
+          }
+          return `${quoted}${"\\".repeat(backslashes * 2)}"`;
+        }
         function escapeCommand(arg2) {
-          arg2 = arg2.replace(metaCharsRegExp, "^$1");
+          assertNoLineBreaks(arg2);
+          arg2 = escapePercent(arg2.replace(metaCharsRegExp, "^$1"));
           return arg2;
         }
-        function escapeArgument(arg2, doubleEscapeMetaChars) {
+        function escapeArgument(arg2) {
           arg2 = `${arg2}`;
-          arg2 = arg2.replace(/(?=(\\+?)?)\1"/g, '$1$1\\"');
-          arg2 = arg2.replace(/(?=(\\+?)?)\1$/, "$1$1");
-          arg2 = `"${arg2}"`;
-          arg2 = arg2.replace(metaCharsRegExp, "^$1");
-          if (doubleEscapeMetaChars) {
-            arg2 = arg2.replace(metaCharsRegExp, "^$1");
-          }
+          assertNoLineBreaks(arg2);
+          arg2 = quoteArgument(arg2, '\\"');
+          arg2 = escapePercent(arg2.replace(metaCharsRegExp, "^$1"));
           return arg2;
+        }
+        function escapeBatchCommand(arg2) {
+          assertNoLineBreaks(arg2);
+          return `"${escapePercent(arg2)}"`;
+        }
+        function escapeBatchArgument(arg2) {
+          arg2 = `${arg2}`;
+          assertNoLineBreaks(arg2);
+          return escapePercent(quoteArgument(arg2, '""'));
         }
         module22.exports.command = escapeCommand;
         module22.exports.argument = escapeArgument;
+        module22.exports.batchCommand = escapeBatchCommand;
+        module22.exports.batchArgument = escapeBatchArgument;
       }
     });
     var require_shebang_regex = __commonJS3({
@@ -46073,8 +46107,14 @@ ${end.comment}` : end.comment;
           try {
             fd2 = fs7.openSync(command, "r");
             fs7.readSync(fd2, buffer, 0, size, 0);
-            fs7.closeSync(fd2);
           } catch (e) {
+          } finally {
+            if (fd2 !== void 0) {
+              try {
+                fs7.closeSync(fd2);
+              } catch (e) {
+              }
+            }
           }
           return shebangCommand(buffer.toString());
         }
@@ -46090,7 +46130,8 @@ ${end.comment}` : end.comment;
         var readShebang = require_readShebang();
         var isWin2 = process.platform === "win32";
         var isExecutableRegExp = /\.(?:com|exe)$/i;
-        var isCmdShimRegExp = /node_modules[\\/].bin[\\/][^\\/]+\.cmd$/i;
+        var isBatchFileRegExp = /\.(?:bat|cmd)$/i;
+        var trailingDotsAndSpacesRegExp = /[. ]+$/;
         function detectShebang(parsed) {
           parsed.file = resolveCommand(parsed);
           const shebang = parsed.file && readShebang(parsed.file);
@@ -46101,6 +46142,14 @@ ${end.comment}` : end.comment;
           }
           return parsed.file;
         }
+        function isBatchFile(parsed, commandFile) {
+          if (commandFile) {
+            return isBatchFileRegExp.test(commandFile.replace(trailingDotsAndSpacesRegExp, ""));
+          }
+          const command = parsed.command.replace(trailingDotsAndSpacesRegExp, "");
+          const file2 = command !== parsed.command ? resolveCommand(Object.assign({}, parsed, { command })) : null;
+          return isBatchFileRegExp.test(file2 || command);
+        }
         function parseNonShell(parsed) {
           if (!isWin2) {
             return parsed;
@@ -46108,12 +46157,16 @@ ${end.comment}` : end.comment;
           const commandFile = detectShebang(parsed);
           const needsShell = !isExecutableRegExp.test(commandFile);
           if (parsed.options.forceShell || needsShell) {
-            const needsDoubleEscapeMetaChars = isCmdShimRegExp.test(commandFile);
             parsed.command = path42.normalize(parsed.command);
-            parsed.command = escape3.command(parsed.command);
-            parsed.args = parsed.args.map((arg2) => escape3.argument(arg2, needsDoubleEscapeMetaChars));
+            if (isBatchFile(parsed, commandFile)) {
+              parsed.command = escape3.batchCommand(parsed.command);
+              parsed.args = parsed.args.map((arg2) => escape3.batchArgument(arg2));
+            } else {
+              parsed.command = escape3.command(parsed.command);
+              parsed.args = parsed.args.map((arg2) => escape3.argument(arg2));
+            }
             const shellCommand = [parsed.command].concat(parsed.args).join(" ");
-            parsed.args = ["/d", "/s", "/c", `"${shellCommand}"`];
+            parsed.args = ["/d", "/e:on", "/v:off", "/s", "/c", `"${shellCommand}"`];
             parsed.command = process.env.comspec || "cmd.exe";
             parsed.options.windowsVerbatimArguments = true;
           }
@@ -91304,9 +91357,9 @@ var require_electron = __commonJS2({
   }
 });
 
-// node_modules/.bun/playwright-core@1.65.1/node_modules/playwright-core/lib/coreBundle.js
+// node_modules/.bun/playwright-core@1.65.2/node_modules/playwright-core/lib/coreBundle.js
 var require_coreBundle = __commonJS2({
-  "node_modules/.bun/playwright-core@1.65.1/node_modules/playwright-core/lib/coreBundle.js"(exports, module) {
+  "node_modules/.bun/playwright-core@1.65.2/node_modules/playwright-core/lib/coreBundle.js"(exports, module) {
     "use strict";
     var __create = Object.create;
     var __defProp = Object.defineProperty;
@@ -103563,7 +103616,7 @@ ${lines.join("\n")}`;
         "use strict";
         import_path8 = __toESM(__require("path"));
         packageRoot = __dirname;
-        packageJSON = Object.freeze({ "name": "playwright-core", "version": "1.65.1" });
+        packageJSON = Object.freeze({ "name": "playwright-core", "version": "1.65.2" });
         binPath = __dirname;
       }
     });
@@ -170313,15 +170366,15 @@ ${c.title}:`);
   }
 });
 
-// node_modules/.bun/playwright-core@1.65.1/node_modules/playwright-core/index.js
+// node_modules/.bun/playwright-core@1.65.2/node_modules/playwright-core/index.js
 var require_playwright_core = __commonJS2({
-  "node_modules/.bun/playwright-core@1.65.1/node_modules/playwright-core/index.js"(exports2, module3) {
+  "node_modules/.bun/playwright-core@1.65.2/node_modules/playwright-core/index.js"(exports2, module3) {
     require_bootstrap();
     module3.exports = require_coreBundle().inprocess.playwright;
   }
 });
 
-// node_modules/.bun/playwright-core@1.65.1/node_modules/playwright-core/index.mjs
+// node_modules/.bun/playwright-core@1.65.2/node_modules/playwright-core/index.mjs
 var playwright_core_exports = {};
 __export2(playwright_core_exports, {
   _android: () => _android,
@@ -170337,7 +170390,7 @@ __export2(playwright_core_exports, {
 });
 var import_index, chromium, firefox, webkit, selectors, devices, errors, request2, _electron, _android, playwright_core_default;
 var init_playwright_core = __esm2({
-  "node_modules/.bun/playwright-core@1.65.1/node_modules/playwright-core/index.mjs"() {
+  "node_modules/.bun/playwright-core@1.65.2/node_modules/playwright-core/index.mjs"() {
     import_index = __toESM2(require_playwright_core(), 1);
     chromium = import_index.default.chromium;
     firefox = import_index.default.firefox;
