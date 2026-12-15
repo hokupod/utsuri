@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
-  "productionDependencySha256": "a0555fe12a0e995be2cbe5fd59590e965f8cfe43b7885aca226ea9a56260db58",
-  "bundledInputHash": "d44ef0681d408660d233957cf799d8f4f7dbef9fcfc5e446aacb8cbb98e2fb81",
+  "productionDependencySha256": "7a5c6a227c376d3255c542010e2764e69adfe15f49ba6885c4279e8c65a1b90d",
+  "bundledInputHash": "5aba0c87bf024b4a3f8faa167ef3a1d1fe08f8b0041ad679b12491dfb14a4f5f",
   "packageVerificationCodes": {
     "ajv@8.20.0": "b3f66fdcb0928b7cc72eb9387473318b0620daf0",
     "ajv-formats@3.0.1": "10c29707282bc159f1c8261e00681eef880cd4d6",
@@ -11,7 +11,7 @@
     "fflate@0.8.3": "4b139fac54a9fc5959b61d187c3c6a21f06bcf57",
     "json-schema-traverse@1.0.0": "fa754101884a041b574c6107d37d5479c44e156d",
     "pixelmatch@8.0.0": "64bc39d76bac3864cc28ea29f8526928395031c6",
-    "playwright-core@1.65.1": "bb18fbc2a97f4812af8a7ab8e0ce754e6f156aed",
+    "playwright-core@1.65.2": "3312e7dac5e467dc91601370134591fbc1c65ee2",
     "pngjs@7.0.0": "fb6ca73f76a553af8a1bd637fef59250fe00faf4",
     "require-from-string@2.0.2": "376512d3467526f7b9d0a6d46123a7b317af0e9c",
     "yaml@2.9.1": "e7e8cb94c4046be23aa8bcd1614d53f77114050a"
