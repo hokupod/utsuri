@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "toolVersion": "0.3.9",
-  "sourceHash": "de49a5010e778e289d0f649fcc54df1229d7932ecf5b8fcdef84b0142c5f67aa",
+  "sourceHash": "b5941f6a49cce854120f85ec4e222441c040df910ef59b9e12d2ae6473ed32cd",
   "sourceHashes": {
     "packages/adapters/generic/src/index.ts": "0fb851c88f14187773d97373b9d848e831abb629bb4b1834c4393f29917c4169",
     "packages/adapters/playwright/src/index.ts": "7714950f8fbcc160493e649a13e2c96d2843530307150357c30b9155c42b6081",
@@ -51,7 +51,7 @@
     "packages/git-collector/src/index.ts": "c8686ef8faa57f1fa17a105a57f7306ff8372de171f9469ae6e22aa1b278f86d",
     "packages/git-collector/src/patch.ts": "2ad71151ca382bc5be3b9396e60aeb36394151e5ae5670687414f967fa893e96",
     "packages/interactive-server/src/index.ts": "26bf78f00bf0d8c2f2a1a6efa86611b1f7e626ef7f1708faa6266da7bb8f9f14",
-    "packages/report-builder/src/generated-ui-assets.ts": "6dcf0fc3ca23baafe5bab68ce2513a4a9676aaac8ed926f577bfc8ac7a30b0b1",
+    "packages/report-builder/src/generated-ui-assets.ts": "13a9750062e90e1da5a48676a7377e06cb115ae7c738b46d39ed9470f8e49e1d",
     "packages/report-builder/src/index.ts": "a21ad7f0db4268ff946b23f1c455ad5d55a2e2551b3e048b4cb8e5d09fba1c54",
     "packages/report-builder/src/native-publish.ts": "1476a27dfbb7172caf656b996b7aa71ca8c7ec3ddf1d85ee0028d11a3029f222",
     "packages/report-builder/src/schema-assets.ts": "ef080b08889e19f291d92f260fc4f731b1505552c5f3481734de9c6414d0c23a",
@@ -285,7 +285,7 @@
   },
   "uiAssetHashes": {
     "app.css": "e3a13751daed2f092852837659997d863ba24dfb7fc8e1f23dc82ec8b9762e2a",
-    "app.js": "01ae036301e8b91c1f8d9f0fcf2a86b09b8f1fbed2f93eb8bcce161a920f20e0"
+    "app.js": "cb2bdd1cf5a527933b228c8fc68d5109fcf4430b89f4eb6102e62a4d99d3edcc"
   },
-  "bundleSha256": "2b8b8adebdc6a0c3ff371376deffcc7aabae08a4d120aec0a01120bb8121623e"
+  "bundleSha256": "d660d5bb4a787f03c4673d210b88214098dbfd886ccca728b35e03ba3883ecfd"
 }
