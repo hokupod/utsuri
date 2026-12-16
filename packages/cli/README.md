@@ -25,6 +25,8 @@ Use it when a code or UI change needs a durable report, a clear list of review g
 <!-- availability:git-marketplace-cli-and-plugin-public -->
 <!-- support-contract:macos-linux-windows-unsupported -->
 
+Candidate CLI versions do not change the exact CLI version used by an existing Git Plugin installation.
+
 The current CLI and Git Plugin are published and have passed public-source installation, MCP, and lifecycle checks. The release guide and runtime compatibility record retain the exact source commits, host versions, and verification scope.
 
 CLI/aggregate publication and Git Marketplace Plugin updates are verified in separate stages. The Git Plugin stays pinned to its verified published CLI while the next candidate is prepared. See the [release guide](https://github.com/hokupod/utsuri/blob/main/docs/release.md) for current availability.
