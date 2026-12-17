@@ -240451,7 +240451,7 @@ import { createHash as createHash9 } from "node:crypto";
 import { lstat as lstat10, mkdir as mkdir8, realpath as realpath14, writeFile as writeFile9 } from "node:fs/promises";
 import path24 from "node:path";
 
-// node_modules/.bun/fflate@0.8.3/node_modules/fflate/esm/index.mjs
+// node_modules/.bun/fflate@0.8.4/node_modules/fflate/esm/index.mjs
 import { createRequire as createRequire2 } from "module";
 var require2 = createRequire2("/");
 var _a15;
@@ -240641,12 +240641,13 @@ var ec = [
   // determined by compression function
   "no callback",
   "invalid UTF-8 data",
-  "extra field too long",
+  "invalid extra field",
   "date not in range 1980-2099",
   "filename too long",
   "stream finishing",
-  "invalid zip data"
+  "invalid zip data",
   // determined by unknown compression method
+  "comment too long"
 ];
 var err = function(ind, msg, nt) {
   var e = new Error(msg || ec[ind]);
@@ -240678,11 +240679,10 @@ var hTree = function(d, mb) {
   }
   var s = t.length;
   var t2 = t.slice();
-  if (!s)
-    return { t: et, l: 0 };
-  if (s == 1) {
-    var v = new u8(t[0].s + 1);
-    v[t[0].s] = 1;
+  if (s <= 1) {
+    var c = s && t[0].s;
+    var v = new u8(c + 1);
+    v[c] = 1;
     return { t: v, l: 1 };
   }
   t.sort(function(a, b) {
@@ -240783,7 +240783,7 @@ var clen = function(cf, cl) {
 var wfblk = function(out, pos, dat) {
   var s = dat.length;
   var o = shft(pos + 2);
-  out[o] = s & 255;
+  out[o] = s;
   out[o + 1] = s >> 8;
   out[o + 2] = out[o] ^ 255;
   out[o + 3] = out[o + 1] ^ 255;
@@ -240858,11 +240858,11 @@ var wblk = function(dat, out, final, syms, lf, df, eb, li, bs, bl, p) {
 var deo = /* @__PURE__ */ new i32([65540, 131080, 131088, 131104, 262176, 1048704, 1048832, 2114560, 2117632]);
 var et = /* @__PURE__ */ new u8(0);
 var dflt = function(dat, lvl, plvl, pre, post, st) {
-  var s = st.z || dat.length;
+  var s = st.z == null ? dat.length : st.z;
   var o = new u8(pre + s + 5 * (1 + Math.ceil(s / 7e3)) + post);
   var w = o.subarray(pre, o.length - post);
   var lst = st.l;
-  var pos = (st.r || 0) & 7;
+  var pos = (st.r || 0) & 7, wi = st.w || 0;
   if (lvl) {
     if (pos)
       w[0] = st.r >> 3;
@@ -240876,7 +240876,7 @@ var dflt = function(dat, lvl, plvl, pre, post, st) {
     };
     var syms = new i32(25e3);
     var lf = new u16(288), df = new u16(32);
-    var lc_1 = 0, eb = 0, i2 = st.i || 0, li = 0, wi = st.w || 0, bs = 0;
+    var lc_1 = 0, eb = 0, i2 = st.i || 0, li = 0, bs = wi;
     for (; i2 + 2 < s; ++i2) {
       var hv = hsh(i2);
       var imod = i2 & 32767, pimod = head[hv];
@@ -240943,10 +240943,11 @@ var dflt = function(dat, lvl, plvl, pre, post, st) {
     if (!lst) {
       st.r = pos & 7 | w[pos / 8 | 0] << 3;
       pos -= 7;
-      st.h = head, st.p = prev, st.i = i2, st.w = wi;
+      st.h = head, st.p = prev, st.i = i2;
     }
   } else {
-    for (var i2 = st.w || 0; i2 < s + lst; i2 += 65535) {
+    var z35 = Math.max(s, wi + lst);
+    for (var i2 = wi; i2 < z35; i2 += 65535) {
       var e = i2 + 65535;
       if (e >= s) {
         w[pos / 8 | 0] = lst;
@@ -241008,6 +241009,10 @@ var wbytes = function(d, b, v) {
   for (; v; ++b)
     d[b] = v, v >>>= 8;
 };
+var wbytes8 = function(d, b, v) {
+  for (; v; ++b)
+    v -= d[b] = v % 256, v /= 256;
+};
 function deflateSync(data, opts) {
   return dopt(data, opts || {}, 0, 0);
 }
@@ -241059,7 +241064,7 @@ function strToU8(str, latin1) {
     else if (c < 2048)
       w(192 | c >> 6), w(128 | c & 63);
     else if (c > 55295 && c < 57344)
-      c = 65536 + (c & 1023 << 10) | str.charCodeAt(++i2) & 1023, w(240 | c >> 18), w(128 | c >> 12 & 63), w(128 | c >> 6 & 63), w(128 | c & 63);
+      c = 65536 + ((c & 1023) << 10) | str.charCodeAt(++i2) & 1023, w(240 | c >> 18), w(128 | c >> 12 & 63), w(128 | c >> 6 & 63), w(128 | c & 63);
     else
       w(224 | c >> 12), w(128 | c >> 6 & 63), w(128 | c & 63);
   }
@@ -241070,53 +241075,84 @@ var exfl = function(ex) {
   if (ex) {
     for (var k in ex) {
       var l = ex[k].length;
-      if (l > 65535)
-        err(9);
       le += l + 4;
     }
   }
+  if (le > 65535)
+    err(9);
   return le;
 };
+var z64es = function(su, sc, lh) {
+  return Math.max(su, sc, lh) > 4294967295 ? lh < 0 ? 20 : 28 : 0;
+};
 var wzh = function(d, b, f, fn, u, c, ce, co) {
-  var fl2 = fn.length, ex = f.extra, col = co && co.length;
-  var exl = exfl(ex);
-  wbytes(d, b, ce != null ? 33639248 : 67324752), b += 4;
-  if (ce != null)
+  var fl2 = fn.length, col = co && co.length;
+  var ex = f.extra, su = f.size;
+  if (ex && ex[1])
+    err(9);
+  wbytes(d, b, ce >= 0 ? 33639248 : 67324752), b += 4;
+  if (ce >= 0)
     d[b++] = 20, d[b++] = f.os;
   d[b] = 20, b += 2;
   d[b++] = f.flag << 1 | (c < 0 && 8), d[b++] = u && 8;
-  d[b++] = f.compression & 255, d[b++] = f.compression >> 8;
+  d[b++] = f.compression, d[b++] = f.compression >> 8;
   var dt = new Date(f.mtime == null ? Date.now() : f.mtime), y = dt.getFullYear() - 1980;
   if (y < 0 || y > 119)
     err(10);
   wbytes(d, b, y << 25 | dt.getMonth() + 1 << 21 | dt.getDate() << 16 | dt.getHours() << 11 | dt.getMinutes() << 5 | dt.getSeconds() >> 1), b += 4;
-  if (c != -1) {
+  if (c >= 0) {
+    var z64s = z64es(su, c, ce);
+    if (z64s) {
+      var z64e = new u8(z64s - 4);
+      ex = mrg(ex || {}, { 1: z64e });
+      wbytes8(z64e, 0, su);
+      wbytes8(z64e, 8, c);
+      if (ce >= 0) {
+        wbytes8(z64e, 16, ce);
+        ce = 4294967295;
+      }
+      su = c = 4294967295;
+    }
     wbytes(d, b, f.crc);
-    wbytes(d, b + 4, c < 0 ? -c - 2 : c);
-    wbytes(d, b + 8, f.size);
+    wbytes(d, b + 4, c);
+    wbytes(d, b + 8, su);
   }
   wbytes(d, b + 12, fl2);
-  wbytes(d, b + 14, exl), b += 16;
-  if (ce != null) {
+  wbytes(d, b + 14, exfl(ex)), b += 16;
+  if (ce >= 0) {
     wbytes(d, b, col);
     wbytes(d, b + 6, f.attrs);
     wbytes(d, b + 10, ce), b += 14;
   }
   d.set(fn, b);
   b += fl2;
-  if (exl) {
-    for (var k in ex) {
-      var exf = ex[k], l = exf.length;
-      wbytes(d, b, +k);
-      wbytes(d, b + 2, l);
-      d.set(exf, b + 4), b += 4 + l;
-    }
+  for (var k in ex) {
+    var exf = ex[k], l = exf.length;
+    wbytes(d, b, +k);
+    wbytes(d, b + 2, l);
+    d.set(exf, b + 4), b += 4 + l;
   }
   if (col)
     d.set(co, b), b += col;
   return b;
 };
-var wzf = function(o, b, c, d, e) {
+var zfl = function(c, e) {
+  return c > 65535 || e > 4294967295 ? 98 : 22;
+};
+var wzf = function(o, b, p, c, d, e) {
+  if (c > 65535 || e > 4294967295) {
+    wbytes(o, b, 101075792);
+    o[b + 4] = 44;
+    o[b + 12] = o[b + 14] = 45;
+    wbytes8(o, b + 24, c);
+    wbytes8(o, b + 32, c);
+    wbytes8(o, b + 40, d);
+    wbytes8(o, b + 48, e);
+    wbytes(o, b + 56, 117853008);
+    wbytes8(o, b + 64, b + p);
+    o[b + 72] = 1;
+    c = 65535, d = e = 4294967295, b += 76;
+  }
   wbytes(o, b, 101010256);
   wbytes(o, b + 8, c);
   wbytes(o, b + 10, c);
@@ -241126,7 +241162,7 @@ var wzf = function(o, b, c, d, e) {
 function zipSync(data, opts) {
   if (!opts)
     opts = {};
-  var r = {};
+  var r = /* @__PURE__ */ Object.create(null);
   var files = [];
   fltn(data, "", r, opts);
   var o = 0;
@@ -241135,10 +241171,12 @@ function zipSync(data, opts) {
     var _a16 = r[fn], file = _a16[0], p = _a16[1];
     var compression = p.level == 0 ? 0 : 8;
     var f = strToU8(fn), s = f.length;
-    var com = p.comment, m = com && strToU8(com), ms = m && m.length;
+    var com = p.comment, m = com && strToU8(com), ms = m ? m.length : 0;
     var exl = exfl(p.extra);
     if (s > 65535)
       err(11);
+    if (ms > 65535)
+      err(15);
     var d = compression ? deflateSync(file, p) : file, l = d.length;
     var c = crc();
     c.p(file);
@@ -241152,18 +241190,17 @@ function zipSync(data, opts) {
       o,
       compression
     }));
-    o += 30 + s + exl + l;
-    tot += 76 + 2 * (s + exl) + (ms || 0) + l;
+    var linc = 30 + s + exl + z64es(file.length, l, -1) + l;
+    tot += linc + 46 + s + exl + z64es(file.length, l, o) + ms;
+    o += linc;
   }
-  var out = new u8(tot + 22), oe = o, cdl = tot - o;
+  var out = new u8(tot + zfl(files.length, o)), oe = o, cdl = tot - o;
   for (var i2 = 0; i2 < files.length; ++i2) {
     var f = files[i2];
-    wzh(out, f.o, f, f.f, f.u, f.c.length);
-    var badd = 30 + f.f.length + exfl(f.extra);
-    out.set(f.c, f.o + badd);
-    wzh(out, o, f, f.f, f.u, f.c.length, f.o, f.m), o += 16 + badd + (f.m ? f.m.length : 0);
+    out.set(f.c, wzh(out, f.o, f, f.f, f.u, f.c.length, -1));
+    o = wzh(out, o, f, f.f, f.u, f.c.length, f.o, f.m);
   }
-  wzf(out, o, files.length, cdl, oe);
+  wzf(out, o, 0, files.length, cdl, oe);
   return out;
 }
 
