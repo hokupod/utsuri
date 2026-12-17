@@ -5,7 +5,7 @@
     "creators": ["Tool: Utsuri SBOM generator 1"]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://github.com/hokupod/utsuri/sbom/0.3.10/bec26438ca277fde167871c74eeb9a3a1b3b33067edf3ab456facf55ee589d21",
+  "documentNamespace": "https://github.com/hokupod/utsuri/sbom/0.3.10/a9348368b5ff1d4cb57e0702f77b687e39e50067232d18988a155c26c080f9ef",
   "name": "utsuri-0.3.10",
   "packages": [
     {
@@ -13,7 +13,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "cf8c4b013b7dd31e86c71531cf7e5393c06e0908b6c537631a49c99b1e095c33"
+          "checksumValue": "4fe2b6846029af857c1af316170d5c6087ccff94569ce0e494e21556185387af"
         }
       ],
       "downloadLocation": "NOASSERTION",
@@ -114,11 +114,11 @@
       "versionInfo": "3.1.8"
     },
     {
-      "SPDXID": "SPDXRef-Package-fflate-0.8.3",
+      "SPDXID": "SPDXRef-Package-fflate-0.8.4",
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "b5b64db89acbc06529df3b2106d772e16f8e47166e221f1ae629722044030b9ad8d5fdd4db424caf2d0b977581cd4e7c1192ac12e2455e16f9830bfc0ac3ef80"
+          "checksumValue": "df5ccb8ce79426ab0fbc56de1f8d87b496d6b03d72ba8aa6c7caa406bdf8ac2ec56d66cdf11f30745c9da172dc4f6cccf8b8ce757671510e9eee572e6f9beea1"
         }
       ],
       "downloadLocation": "NOASSERTION",
@@ -127,9 +127,9 @@
       "licenseDeclared": "MIT",
       "name": "fflate",
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "4b139fac54a9fc5959b61d187c3c6a21f06bcf57"
+        "packageVerificationCodeValue": "d68619556efda2e4507b346723af91ab9eb93f7f"
       },
-      "versionInfo": "0.8.3"
+      "versionInfo": "0.8.4"
     },
     {
       "SPDXID": "SPDXRef-Package-json-schema-traverse-1.0.0",
@@ -292,7 +292,7 @@
       "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.10"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-fflate-0.8.3",
+      "relatedSpdxElement": "SPDXRef-Package-fflate-0.8.4",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.10"
     },

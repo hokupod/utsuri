@@ -86,8 +86,8 @@
     "schemas/review-state.schema.json": "27f9f98344a2b94b75f84fef9bba73978bbacca1e102ed11e459d247fbed7552",
     "schemas/review-thread.schema.json": "6c5957f14b964dfaf1601ac45870b7f3fae013209dd4964aa3831dd753f06fc1"
   },
-  "dependencyBaselineSha256": "fe5ff715c51be37408febd18e3f0aeafbb0a7ac1f6df62e27338b5f35477365c",
-  "dependencyHash": "d44ef0681d408660d233957cf799d8f4f7dbef9fcfc5e446aacb8cbb98e2fb81",
+  "dependencyBaselineSha256": "2be7b31ef6a1ebcc83bbb34590662249cafb9c70115cb86b64ee797707795d2b",
+  "dependencyHash": "e4314333a2f09d860fcfc71ff8e4c7209a70884739f82ac8128dd30ae111f02d",
   "dependencyHashes": {
     "ajv-formats@3.0.1/dist/formats.js": "b61693a26869970a92cc1fe832c931ccd3afe8b6d66802b19c48306349e84880",
     "ajv-formats@3.0.1/dist/index.js": "3f3014150293846086d11058bb8bf43e669e354a98b37adcf10281454d5e753b",
@@ -160,7 +160,7 @@
     "fast-uri@3.1.8/index.js": "62876e5094b43ba2ba90374613dab4576fd337063dad20b4b07cc5e3a7e2303b",
     "fast-uri@3.1.8/lib/schemes.js": "c2c61d3fd0bc63a587100928a399e75be8c420d210c439d75f7346da4aa4f3c3",
     "fast-uri@3.1.8/lib/utils.js": "610a6cfa7b1c9d5689443b3a3d14af4c24afed51ef5852495ae1489ae455a9f4",
-    "fflate@0.8.3/esm/index.mjs": "8d75534a30a0580608e1271c13d70943ed4cd3589fddff7b1197748036a5116e",
+    "fflate@0.8.4/esm/index.mjs": "bbf9aea1da4313c2cdba6d808881f180adb8a9e41b9e21c03572496275106ff5",
     "json-schema-traverse@1.0.0/index.js": "024191b747afac01b28ff11d744e9f82720bbad5f716163ba5c962eb62aa2350",
     "pixelmatch@8.0.0/index.js": "5b8583627704b4e1fe4fea472c283c8ca03d10ae4c94e5e029ea3b271a998ee6",
     "playwright-core@1.65.1/browsers.json": "38368519e09a8a988fdfdcc5b352d269bee040d4536c1cbd0ede48ffa8dde4a4",
@@ -287,5 +287,5 @@
     "app.css": "e3a13751daed2f092852837659997d863ba24dfb7fc8e1f23dc82ec8b9762e2a",
     "app.js": "cb2bdd1cf5a527933b228c8fc68d5109fcf4430b89f4eb6102e62a4d99d3edcc"
   },
-  "bundleSha256": "5e7d1eaf7d248389658698c8a46a1362bf0624646ac050aa449cf415c640dbba"
+  "bundleSha256": "e51c1f5c9985713c15c4288ac90a18642d47ebd75797c9b439545568705a6a10"
 }
