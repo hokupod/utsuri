@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.2",
-  "dependencyBaselineSha256": "fe5ff715c51be37408febd18e3f0aeafbb0a7ac1f6df62e27338b5f35477365c",
-  "productionDependencySha256": "bec26438ca277fde167871c74eeb9a3a1b3b33067edf3ab456facf55ee589d21",
+  "dependencyBaselineSha256": "2be7b31ef6a1ebcc83bbb34590662249cafb9c70115cb86b64ee797707795d2b",
+  "productionDependencySha256": "a9348368b5ff1d4cb57e0702f77b687e39e50067232d18988a155c26c080f9ef",
   "packages": [
     {
-      "checksum": "SHA256:cf8c4b013b7dd31e86c71531cf7e5393c06e0908b6c537631a49c99b1e095c33",
+      "checksum": "SHA256:4fe2b6846029af857c1af316170d5c6087ccff94569ce0e494e21556185387af",
       "license": "AGPL-3.0-or-later",
       "name": "utsuri-workspace",
       "packageVerificationCode": null,
@@ -46,11 +46,11 @@
       "version": "3.1.8"
     },
     {
-      "checksum": "SHA512:b5b64db89acbc06529df3b2106d772e16f8e47166e221f1ae629722044030b9ad8d5fdd4db424caf2d0b977581cd4e7c1192ac12e2455e16f9830bfc0ac3ef80",
+      "checksum": "SHA512:df5ccb8ce79426ab0fbc56de1f8d87b496d6b03d72ba8aa6c7caa406bdf8ac2ec56d66cdf11f30745c9da172dc4f6cccf8b8ce757671510e9eee572e6f9beea1",
       "license": "MIT",
       "name": "fflate",
-      "packageVerificationCode": "4b139fac54a9fc5959b61d187c3c6a21f06bcf57",
-      "version": "0.8.3"
+      "packageVerificationCode": "d68619556efda2e4507b346723af91ab9eb93f7f",
+      "version": "0.8.4"
     },
     {
       "checksum": "SHA512:34cf3f3fd9f75e35e12199f594b86415a0024ce5114178d6855e0103f4673aff31be0aadaa9017f483b89914314b1d51968e2dab37aa6f4b0e96bb9a3b2dddba",
