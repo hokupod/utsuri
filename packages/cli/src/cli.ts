@@ -57,7 +57,7 @@ async function readPublishedOrigin(
   return structuredClone((report as UtsuriReport).origin);
 }
 
-const help = `Utsuri 0.3.10
+const help = `Utsuri 0.3.11
 
 Usage: utsuri <command> [options]
 
@@ -122,10 +122,10 @@ export async function executeCli(
           ok: true,
           command: "version",
           package: "@utsu-ri/cli",
-          version: "0.3.10",
+          version: "0.3.11",
           protocolVersion: "1.1"
         },
-        human: "0.3.10",
+        human: "0.3.11",
         json
       };
     }
@@ -214,7 +214,7 @@ export async function executeCli(
         publishedOrigin
       );
       const built = await buildReport(runDirectory, report, {
-        toolVersion: "0.3.10",
+        toolVersion: "0.3.11",
         annotations,
         ...(report.origin.bindingMode === "unbound" ? {} : { origin: report.origin })
       });
