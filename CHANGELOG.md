@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.11] - 2026-12-17
+
+### Changed
+
+- Update `fflate` from `0.8.3` to `0.8.4` for ZIP archives created by `utsuri pack`.
+
 ## [0.3.10] - 2026-12-16
 
 ### Changed

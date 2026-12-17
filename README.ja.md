@@ -25,7 +25,7 @@ Utsuri は Git の変更を、コード・ブラウザキャプチャ・構造�
 <!-- availability:git-marketplace-cli-and-plugin-public -->
 <!-- support-contract:macos-linux-windows-unsupported -->
 
-CLI の候補版を準備しても、導入済みの Git Plugin が使う CLI の固定バージョンは変わりません。
+新しい CLI で同梱の依存ライブラリが更新されても、Git Plugin は昇格まで固定済みの CLI を使い続けます。
 
 現在の CLI と Git Plugin を公開し、公開 source からの導入、MCP、ライフサイクル動作を検証済みです。正確な source commit、ホストのバージョン、検証範囲は、リリースガイドと runtime compatibility record に記録しています。
 
