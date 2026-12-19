@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.12] - 2026-12-19
+
+### Changed
+
+- Update the bundled report UI to Svelte 5.61.1 and refresh the report fixtures.
+
 ## [0.3.11] - 2026-12-17
 
 ### Changed
