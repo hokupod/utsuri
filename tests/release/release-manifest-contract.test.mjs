@@ -673,10 +673,7 @@ describe("toolchain and CI contract", () => {
     assert.equal(apiVersion.split(".")[0], "6");
     assert.equal(svelteCheckPackage.name, "svelte-check");
     assert.equal(svelteCheckPackage.version, manifest.devDependencies?.["svelte-check"]);
-    assert.equal(
-      manifest.scripts.typecheck,
-      "tsc --noEmit && svelte-check --tsgo --tsconfig ./tsconfig.json"
-    );
+    assert.equal(manifest.scripts.typecheck, "svelte-check --tsgo --tsconfig ./tsconfig.json");
     assert.equal(
       manifest.scripts.lint,
       "eslint . --max-warnings 0 --ignore-pattern '.svelte-check/**'"
