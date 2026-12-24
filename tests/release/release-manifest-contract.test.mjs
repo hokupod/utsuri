@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -673,10 +673,7 @@ describe("toolchain and CI contract", () => {
     assert.equal(apiVersion.split(".")[0], "6");
     assert.equal(svelteCheckPackage.name, "svelte-check");
     assert.equal(svelteCheckPackage.version, manifest.devDependencies?.["svelte-check"]);
-    assert.equal(
-      manifest.scripts.typecheck,
-      "tsc --noEmit && svelte-check --tsgo --tsconfig ./tsconfig.json"
-    );
+    assert.equal(manifest.scripts.typecheck, "svelte-check --tsgo --tsconfig ./tsconfig.json");
     assert.equal(
       manifest.scripts.lint,
       "eslint . --max-warnings 0 --ignore-pattern '.svelte-check/**'"
@@ -887,6 +884,10 @@ describe("toolchain and CI contract", () => {
     const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), "utsuri-native-json-"));
     const linkedVerifier = path.join(temporaryRoot, "verify-native-cli-json.mjs");
     try {
+      const bin = path.join(temporaryRoot, "bin");
+      const git = execFileSync("sh", ["-c", "command -v git"], { encoding: "utf8" }).trim();
+      await mkdir(bin);
+      await symlink(git, path.join(bin, "git"));
       await symlink(
         path.join(repositoryRoot, "scripts/verify-native-cli-json.mjs"),
         linkedVerifier
@@ -897,7 +898,7 @@ describe("toolchain and CI contract", () => {
         env: {
           LANG: process.env.LANG ?? "C.UTF-8",
           NODE_NO_WARNINGS: "1",
-          PATH: "",
+          PATH: bin,
           TMPDIR: process.env.TMPDIR
         },
         shell: false,
