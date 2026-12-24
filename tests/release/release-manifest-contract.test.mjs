@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtemp, mkdir, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -248,7 +248,7 @@ describe("cross-job distribution transport", () => {
       "jobs:",
       "  published-smoke:",
       "    needs: publish",
-      "    runs-on: ubuntu-24.04",
+      "    runs-on: ubuntu-26.04",
       "    steps:",
       "      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0",
       "        with:",
@@ -266,12 +266,28 @@ describe("cross-job distribution transport", () => {
       "    steps:",
       "      - name: Install and verify Safe-chain trust anchor"
     ].join("\n");
-    const smokeErrors = (candidate) =>
-      publishedCliSmokeErrors("release.yml", candidate, {
-        nodeVersion: 24,
-        bunVersion: "1.3.14"
-      });
+    const toolchain = { nodeVersion: 24, bunVersion: "1.3.14" };
+    const smokeErrors = (candidate) => publishedCliSmokeErrors("release.yml", candidate, toolchain);
     assert.deepEqual(smokeErrors(workflow), []);
+    const node26Toolchain = { ...toolchain, nodeVersion: 26 };
+    assert.deepEqual(
+      publishedCliSmokeErrors(
+        "release.yml",
+        workflow.replace("          node-version: 24", "          node-version: 26"),
+        node26Toolchain
+      ),
+      []
+    );
+    assert.match(
+      publishedCliSmokeErrors("release.yml", workflow, node26Toolchain).join("\n"),
+      /wrong setup action or inputs/u
+    );
+    assert.match(
+      smokeErrors(workflow.replace("    runs-on: ubuntu-26.04", "    runs-on: ubuntu-24.04")).join(
+        "\n"
+      ),
+      /wrong runner or dependency/u
+    );
     assert.match(
       publishedCliSmokeErrors("release.yml", workflow, {
         nodeVersion: 24,
@@ -315,8 +331,8 @@ describe("cross-job distribution transport", () => {
     assert.match(
       smokeErrors(
         workflow.replace(
-          "    runs-on: ubuntu-24.04",
-          "    runs-on: ubuntu-24.04\n    env: { NODE_OPTIONS: --require ./scripts/inject.cjs }"
+          "    runs-on: ubuntu-26.04",
+          "    runs-on: ubuntu-26.04\n    env: { NODE_OPTIONS: --require ./scripts/inject.cjs }"
         )
       ).join("\n"),
       /job has unapproved keys: env/u
@@ -505,6 +521,23 @@ describe("toolchain and CI contract", () => {
     assert.equal(workflow.jobs["bun-role-checks"], undefined);
     assert.equal(workflow.jobs["nix-role-check"], undefined);
   });
+  test("verifies the exact public Git pin before installing Safe-chain or source dependencies", async () => {
+    const text = await readFile(path.join(repositoryRoot, ".github/workflows/ci.yml"), "utf8");
+    const workflow = parseYaml(text);
+    const steps = workflow.jobs["bun-matrix"].steps;
+    const publicSmoke = steps.findIndex(
+      (step) => step.run === "node scripts/verify-published-cli.mjs --version-from-plugin"
+    );
+    const safeChain = steps.findIndex(
+      (step) => step.name === "Install and verify Safe-chain trust anchor"
+    );
+    assert.ok(publicSmoke > 0);
+    assert.ok(publicSmoke < safeChain);
+    assert.equal(steps[publicSmoke].if, "matrix.role == 'primary'");
+    assert.equal(steps[0].with["fetch-depth"], 0);
+    assert.deepEqual(readOnlyPermissionErrors(".github/workflows/ci.yml", text), []);
+  });
+
   test("pins the exact Safe-chain release assets and digests", async () => {
     const [policy, pluginWorkflow] = await Promise.all([
       readFile(path.join(repositoryRoot, "toolchain-policy.json"), "utf8").then(JSON.parse),
@@ -640,10 +673,7 @@ describe("toolchain and CI contract", () => {
     assert.equal(apiVersion.split(".")[0], "6");
     assert.equal(svelteCheckPackage.name, "svelte-check");
     assert.equal(svelteCheckPackage.version, manifest.devDependencies?.["svelte-check"]);
-    assert.equal(
-      manifest.scripts.typecheck,
-      "tsc --noEmit && svelte-check --tsgo --tsconfig ./tsconfig.json"
-    );
+    assert.equal(manifest.scripts.typecheck, "svelte-check --tsgo --tsconfig ./tsconfig.json");
     assert.equal(
       manifest.scripts.lint,
       "eslint . --max-warnings 0 --ignore-pattern '.svelte-check/**'"
@@ -854,6 +884,10 @@ describe("toolchain and CI contract", () => {
     const temporaryRoot = await mkdtemp(path.join(os.tmpdir(), "utsuri-native-json-"));
     const linkedVerifier = path.join(temporaryRoot, "verify-native-cli-json.mjs");
     try {
+      const bin = path.join(temporaryRoot, "bin");
+      const git = execFileSync("sh", ["-c", "command -v git"], { encoding: "utf8" }).trim();
+      await mkdir(bin);
+      await symlink(git, path.join(bin, "git"));
       await symlink(
         path.join(repositoryRoot, "scripts/verify-native-cli-json.mjs"),
         linkedVerifier
@@ -864,7 +898,7 @@ describe("toolchain and CI contract", () => {
         env: {
           LANG: process.env.LANG ?? "C.UTF-8",
           NODE_NO_WARNINGS: "1",
-          PATH: "",
+          PATH: bin,
           TMPDIR: process.env.TMPDIR
         },
         shell: false,

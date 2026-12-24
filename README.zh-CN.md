@@ -25,9 +25,13 @@ Utsuri 将 Git 变更转换为本地审查，把代码、浏览器截图、结�
 <!-- availability:git-marketplace-cli-and-plugin-public -->
 <!-- support-contract:macos-linux-windows-unsupported -->
 
-当前版本已通过发布验证及两个受支持宿主的隔离环境 Git Plugin 安装验证；证据见[发布指南](https://github.com/hokupod/utsuri/blob/main/docs/release.md)。
+即使新版 CLI 更新了随附的依赖库，Git Plugin 在切换前仍使用原先固定的 CLI 版本。
 
-当前公开 Git 源码包含经过验证的 Git Plugin，且其精确固定的 `@utsu-ri/cli` release 已发布。以下命令会安装该公开源码；Plugin 只执行与其匹配的完整 SemVer。请勿替换为 `latest`、版本范围或其他 package。
+当前 CLI 与 Git Plugin 已发布，并通过公开源码安装、MCP 及生命周期检查。确切的源码提交、宿主版本与验证范围记录在发布指南和 runtime compatibility record 中。
+
+CLI 与 aggregate Plugin 的发布、Git Marketplace Plugin 的更新分两个阶段验证。准备下一个候选版本时，Git Plugin 继续固定使用已验证发布的 CLI。发布状态请查看[发布指南](https://github.com/hokupod/utsuri/blob/main/docs/release.md)。
+
+以下命令安装 Git Marketplace Plugin。Plugin 只执行与其匹配的完整 SemVer CLI，不使用 `latest`、版本范围或其他 package。
 
 - [runtime compatibility record](https://github.com/hokupod/utsuri/blob/main/docs/compatibility/plugin-runtime.json) 中列出的 Codex 或 Claude Code release。
 - macOS 或 Linux、Node.js 22 或更高版本，以及首次启动 MCP 所需的 `npx`。
@@ -123,6 +127,8 @@ Utsuri 首先检查可用 capability，不会安装任何内容。未请求浏�
 - **范围评论** 在同一文件的before/after同一侧点击行号，再Shift点击终点；支持统一与左右差异视图。范围在重新加载、review export/import及Feedback Batch中保留。
 - **Feedback Batch** 可折叠和展开而不修改数据。已保存的预览同步ready/consumed/answered，可跳转到回答，处理开始后不再提供交接操作。新回答为未读，正文进入视口700毫秒后变为已读。手动恢复未读后，离开视口并再次查看或导航后重新打开才会自动变为已读。
 - **登记的验证结果** 区分单元测试、类型检查、Lint、构建、应用E2E和外部服务。annotations可登记SHA、argv、退出码、成功数、警告、环境及带哈希的文本日志。`verification/`日志成为immutable report资产，作者报告与日志附件保持区别。本地或mock成功不会将画面覆盖率提升为`PASS`。
+
+- **Pack 预览** 包含在 CLI 候选版本中。Git Plugin 在切换验证完成前继续使用已验证的 CLI 版本。预览可在共享报告前检查验证日志的打包位置。运行 `utsuri pack RUN/report --preview --single-file --json`，可查看 ZIP、report 目录和单个 HTML 中的相对日志路径，不写入文件，也不显示日志正文。预览报告实际 HTML 字节数及大小上限导致的省略，独立的 `report.json` 仅保留引用。预览可省略 `--output`；指定时只检查目标路径，不创建或预留目标。预览不保证后续写入一定成功。
 
 <a id="security-privacy"></a><!-- section:security-privacy -->
 

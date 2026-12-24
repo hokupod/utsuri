@@ -7,7 +7,7 @@ Utsuri development uses a pinned Nix shell, Safe-chain-protected package-manager
 Requirements:
 
 - Nix with flakes enabled;
-- Safe-chain 1.5.25 matching the exact version and platform digest in `toolchain-policy.json`, installed only at its standard user location;
+- Safe-chain 1.5.31 matching the exact version and platform digest in `toolchain-policy.json`, installed only at its standard user location;
 - Git; and
 - an existing compatible browser only when capture tests require one.
 
@@ -35,6 +35,10 @@ nix develop --command lefthook install
 The hook launcher re-enters the pinned Nix shell and fails closed instead of using ambient developer tools. `pre-commit` scans the staged diff for secrets and checks formatting and lint for existing staged paths; it never fixes or re-stages files. `pre-push` scans each outgoing commit range for secrets before running the complete local gate once, and conditionally verifies Git Plugin distribution inputs. A newly created remote ref has no remote base, so its reachable history is scanned. Browser, runtime-matrix, release, and public-history checks remain CI or focused-workflow responsibilities. `--no-verify` is an explicit local bypass and does not satisfy the required handoff verification.
 
 Do not add Safe-chain to `PATH`, configure an executable override, run a lifecycle install, download a browser, pull a container image, or upload an artifact from Utsuri runtime code. Native JSON and NDJSON protocol probes intentionally run outside Safe-chain so wrapper output cannot contaminate stdout.
+
+## Two-phase release preparation
+
+Keep CLI/aggregate candidates separate from the verified public Git Plugin until npm publication succeeds. `plugin:verify` binds a staged Git surface to the unchanged public verification record, annotated release tag, and exact source bytes/modes reachable from `origin/main`. Fetch main and release tags before checking a staged source checkout. Do not regenerate or advance its previous Git Skill/pin during preparation. After publication, the existing promotion command verifies the exact public CLI before its atomic manifest/pin/Skill transaction. The resulting PR must pass the required native public-pin CI smoke and ordinary protected merge. See `docs/release.md`.
 
 ## Source-checkout CLI workflow
 
@@ -93,6 +97,45 @@ node scripts/safe-chain.mjs bun run deps:refresh
 
 This regenerates schemas, the production-scoped reviewed dependency baseline, bundled release inputs, SBOM and license inventories, build manifests, and shared fixture assets before validating the fixtures. It never installs dependencies or downloads external artifacts. Review every generated supply-chain and fixture diff; regeneration is not approval of changed third-party bytes.
 
+### GitHub Actions dependency lockfile
+
+`.github/workflows/actions.lock` records the verified source repository identities,
+release refs, and exact commits for workflow actions. Full-SHA `uses:` references,
+version comments, existing workflow permission checks, and release contracts remain
+in place. No repository security policy is enabled by this file.
+
+Use the reviewed GitHub CLI extension tag in `renovate.json`:
+
+```bash
+gh extension install github/gh-actions-lock --force --pin "$(jq -r '.constraints.ghActionsLock' renovate.json)" &&
+  gh actions-lock --no-narrow &&
+  gh actions-lock --verify --no-narrow
+```
+
+`--force --pin` installs the reviewed tag even when the extension is already
+installed; a matching version is left in place. The chained commands stop if
+installation fails, so an older extension cannot silently generate the lockfile.
+`--no-narrow` preserves the full-SHA references; the resulting `sha-as-ref` warnings
+are expected.
+The primary Bun CI job runs online provenance verification once. An optional local
+`--verify-local` check covers missing entries but does not verify upstream provenance.
+
+Renovate 44.24.0+ supports the lockfile as an experimental feature. Its native
+GitHub Actions manager regenerates existing entries when action refs change, using
+`--no-narrow` and `--no-onboard`; no custom update hook is needed. The
+`ghActionsLock` constraint pins the same generator for Renovate and CI. Self-hosted
+Renovate with `binarySource=global` must provision that version itself. Generate
+locally when adding workflows or new actions, then commit the workflow and lockfile
+together. The existing Bun writer constraint and maintenance policy are unchanged.
+
+Review upstream old/new commits, version comments, numeric owner/repository IDs,
+and any transitive dependencies in each update. Never hand-edit the generated file,
+delete it to suppress a failure, or use `--accept-moved` in automation. Investigate
+unexpected identity, tag, or ancestry changes before changing the lock.
+
+See [GitHub's lockfile guide](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies)
+and [Renovate's manager documentation](https://docs.renovatebot.com/modules/manager/github-actions/).
+
 ### Bounded Renovate repair
 
 With explicit maintenance-write authorization, a maintainer or agent may complete a Renovate update instead of leaving a known generation failure pending:
@@ -128,14 +171,14 @@ Utsuri deliberately maintains two different surfaces:
 - the aggregate Plugin in `.codex-plugin/`, `.claude-plugin/`, and `skills/`, which contains the bundled CLI, report UI, schemas, metadata, and native helper in a release candidate; and
 - the Git Marketplace Plugin in `plugins/utsuri/`, which contains only manifests and generated Skill documentation. It starts an exact published npm CLI and must never contain compiled CLI code, native helpers, report assets, SBOM files, or `ai/`.
 
-Do not edit `plugins/utsuri/skills/utsuri-review/**` by hand. Change the canonical root Skill or its references, then regenerate and verify the transform:
+Do not edit `plugins/utsuri/skills/utsuri-review/**` by hand. Outside staged CLI preparation, change the canonical root Skill or its references, then regenerate and verify the transform. During staged preparation, preserve the published Git Plugin; synchronize its Skill only through post-publication promotion:
 
 ```bash
 node scripts/plugin-distribution.mjs --sync-skill
 node scripts/verify-plugin.mjs
 ```
 
-The root aggregate, CLI, Git Plugin, and both MCP package pins must use one complete exact SemVer. Codex forwards only `CODEX_THREAD_ID`. Claude uses its host-provided project and session inputs and clears `CODEX_THREAD_ID` to prevent nested-host ambiguity.
+Outside staged CLI preparation, the root aggregate, CLI, Git Plugin, and both MCP package pins must use one complete exact SemVer. Codex forwards only `CODEX_THREAD_ID`. Claude uses its host-provided project and session inputs and clears `CODEX_THREAD_ID` to prevent nested-host ambiguity.
 
 Promotion defaults to a no-write dry-run and first verifies the exact published CLI through native `npx` and `bunx` strict JSON and MCP NDJSON. Its preflight permits only synchronized root/CLI package manifests at the target with one internally consistent previous Plugin version; the post-write verifier requires every version and pin to match:
 

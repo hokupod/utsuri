@@ -7,6 +7,63 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.12] - 2026-12-19
+
+### Changed
+
+- Update the bundled report UI to Svelte 5.61.1 and refresh the report fixtures.
+
+## [0.3.11] - 2026-12-17
+
+### Changed
+
+- Update `fflate` from `0.8.3` to `0.8.4` for ZIP archives created by `utsuri pack`.
+
+## [0.3.10] - 2026-12-16
+
+### Changed
+
+- Rebuild the report UI and its checked-in fixtures with Svelte `5.61.0`.
+
+## [0.3.9] - 2026-11-30
+
+### Added
+
+- Preview which verification logs would be included in the ZIP, report directory,
+  and single HTML without writing artifacts or showing log contents.
+
+### Changed
+
+- Rebuild the report UI with Svelte `5.59.2` and the reviewed lockfile.
+
+## [0.3.8] - 2026-11-18
+
+### Changed
+
+- Update bundled Playwright to `1.65.0` and the report UI to Svelte `5.57.3`,
+  with reviewed dependency baselines, bundles, fixtures, SBOM, and license inventories.
+- Update Vite to `7.3.8` and refresh the reviewed lint, type-checking, and formatting tools.
+- Update Safe-chain to `1.5.27` with verified four-platform hashes. Use Node 26
+  in the development and release toolchain and Ubuntu 26 for Linux CI, while
+  retaining Node 22 and 24 CLI compatibility and the existing Linux binary baseline.
+- Verify full-SHA GitHub Actions references with the generated dependency lockfile.
+- Prepare the CLI and aggregate Plugin separately from the public Git Plugin,
+  whose exact published pin advances only after publication verification.
+
+## [0.3.7] - 2026-10-29
+
+### Changed
+
+- Update bundled axe-core to `4.14.0`, Playwright to `1.64.1`, and pixelmatch
+  to `8.0.0`. Pixelmatch now uses OKLab/HyAB color distance for image comparison.
+- Update the report UI toolchain to Svelte `5.57.2` and Vite `7.3.7`, with
+  reviewed bundles, fixtures, dependency baselines, SBOM, and license inventories.
+- Update the primary Bun runtime and declarations to `1.4.4`, Safe-chain to
+  `1.5.26` with independently verified four-platform hashes, and reviewed
+  development dependencies and pinned GitHub Actions.
+- Separate CLI/aggregate publication from post-publication Git Plugin promotion,
+  preserving the previous verified public pin during release preparation.
+
 ## [0.3.6] - 2026-10-05
 
 ### Added

@@ -6,16 +6,16 @@
 - **Plugin name**: `utsuri`
 - **Skill name**: `utsuri-review`
 - **CLI name**: `utsuri`
-- **Document version**: 4.0
+- **Document version**: 4.2
 - **Created**: 2026-08-06
-- **Last updated**: 2026-10-05
+- **Last updated**: 2026-11-18
 - **Language**: English (canonical)
 - **Targets**: Codex / Claude Code / local CLI / CI
 - **Implementation language**: TypeScript
 - **Development environment**: Bun
 - **Report UI**: a static application built with Svelte
-- **Maintenance publication**: synchronized `v0.3.6` completed protected npm/GitHub publication, Plugin promotion, and isolated public Git installs on Codex `0.151.0` and Claude Code `2.1.251` on 2026-10-05; see `docs/release.md` and `docs/compatibility/plugin-runtime.json`.
-- **v4.0 changes**: record protected `v0.3.6` publication with candidate-matching assets and provenance, promoted aggregate Plugin, and isolated public Git installation verification on both hosts.
+- **Maintenance publication**: CLI/aggregate `v0.3.12` is a candidate. The verified Git Plugin retains the `v0.3.8` CLI until promotion.
+- **v4.2 changes**: publish the reviewed dependency and toolchain updates through the two-phase release process, with both Git MCP pins fixed to the verified public CLI `@utsu-ri/cli@0.3.8`.
 
 ---
 
@@ -938,6 +938,7 @@ Development source lives under `packages/`. At release time, bundle it as one No
 - Assemble all four helper packages, the private-staged `@utsu-ri/cli`, and the shared Plugin into one distribution candidate. Its aggregate manifest binds every file hash and executable mode; a missing target, source mismatch, tamper, symlink, or normal-rename fallback rejects the candidate.
 - Carry helper proofs and Plugin files between workflow jobs as regular Actions-artifact entries rather than downloaded tarballs. Revalidate hashes before restoring only manifest-declared `0644` / `0755` modes, and create the promoted archive only after the exact restored tree passes all promotion gates.
 - Keep `.github/workflows/distribution-candidate.yml` manually dispatchable and callable without registry-write or OIDC permission. It must bind the five npm tarballs and deterministic Plugin archive in `release-assets.json` and `SHA256SUMS` after the four-platform candidate passes.
+- Stage a newer stable CLI/aggregate candidate while preserving the exact previous public Git Plugin preimage, catalogs, and distribution identity against its recorded source in main. Verify the Git pin independently through native public-package smoke. Advance its manifests, pin, and generated Skill only after exact CLI publication is verified; the promotion source commit may follow the CLI tag.
 - Run `.github/workflows/release.yml` only for an annotated `v<version>` tag at the exact `main` commit. Require current CHANGELOG and successful exact-main CI, public-history PII/secret scans, the protected `release` environment, OIDC trusted publishing without an npm token, exact registry integrity for recovery, native published-package smoke, and draft-first GitHub Release publication. The complete `v0.3.0`, `v0.3.1`, and `v0.3.2` package sets and GitHub Releases were published through this workflow on 2026-08-21, 2026-08-24, and 2026-08-31 respectively and verified against registry integrity, Release assets, native package smoke, promoted-Plugin checks, and live Git Plugin installation. Treat a missing package identity or trusted-publisher configuration as release drift and never fall back to a manual registry write.
 - Before Plugin promotion, run native `npx` and `bunx` against the exact published SemVer in isolated caches before Safe-chain or dependency setup. Parse one strict JSON line, reject notices or fallback, use a failing ambient-command sentinel, and terminate the complete process group on timeout.
 - The product name `Utsuri`, CLI name `utsuri`, and Skill name `utsuri-review` remain fixed; changing the package identifier requires an explicit design change.
@@ -970,7 +971,7 @@ Development source lives under `packages/`. At release time, bundle it as one No
 ```json
 {
   "name": "utsuri",
-  "version": "0.3.6",
+  "version": "0.3.12",
   "description": "Evidence-based visual change review for Codex and Claude Code",
   "skills": "./skills/"
 }
@@ -982,7 +983,7 @@ Development source lives under `packages/`. At release time, bundle it as one No
 {
   "name": "utsuri",
   "displayName": "Utsuri",
-  "version": "0.3.6",
+  "version": "0.3.12",
   "description": "Evidence-based visual change review for Codex and Claude Code",
   "author": {
     "name": "hokupod",
@@ -1090,7 +1091,9 @@ Utsuri has two deliberately isolated distribution surfaces:
 1. The **aggregate Plugin** under the root `.codex-plugin/`, `.claude-plugin/`, `assets/`, and `skills/` directories is a release artifact. It contains the product illustration, compiled CLI, report UI, schemas, metadata, and architecture-matched native helper.
 2. The **Git Marketplace Plugin** under `plugins/utsuri/` is source-distributed. It contains only host manifests, the single bounded product illustration, and a deterministic documentation-only Skill generated from the root canonical Skill. It must not contain compiled JavaScript, a native helper, report UI assets, schemas, SBOM files, absolute local paths, secrets, or any `ai/` path.
 
-`.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json` both resolve the relative source `./plugins/utsuri`. The Git Plugin, root aggregate, and CLI share one complete SemVer, and both host MCP manifests execute native `npx` with that exact `@utsu-ri/cli` version; a floating tag, range, independently versioned Plugin, or ambient Utsuri executable is invalid. CLI publication and Plugin promotion remain separately authorized operations even though their source versions match.
+`.agents/plugins/marketplace.json` and `.claude-plugin/marketplace.json` both resolve the relative source `./plugins/utsuri`. After publication and Plugin promotion, the Git Plugin, root aggregate, and CLI share one complete SemVer. Both host MCP manifests execute native `npx` with the Git Plugin's exact published `@utsu-ri/cli` version; a floating tag, range, independently versioned public Plugin, or ambient Utsuri executable is invalid.
+
+During CLI/aggregate candidate preparation, the entire Git Plugin, catalogs, both MCP pins, and public verification record remain at the previous verified public version. The verifier requires that surface to match the recorded published Git source in bytes and modes, follow its annotated release tag, and remain reachable from `origin/main`. Only post-publication promotion may synchronize the Git Plugin and pins to the verified new CLI. CLI publication and Plugin promotion remain separately authorized operations. See `docs/release.md`.
 
 Both Codex manifests bind `interface.composerIcon` and `interface.logo` to `./assets/utsuri.jpg`. The aggregate and Git Marketplace copies must exactly match the canonical product illustration under `docs/assets/`. Claude manifests intentionally omit image metadata because the current Claude Plugin manifest schema has no icon or logo field.
 
@@ -1428,6 +1431,10 @@ utsuri pack .artifacts/utsuri/run-001/report \
 - Include base/head content, configuration, browser, target, and tool version in the semantic cache key while excluding timestamps, temporary paths, and ports.
 - Apply `policy.failOn` and `policy.warnOn`; policy failures preserve artifacts and return exit code `10`.
 - Emit a single-file report only when requested and within the configured byte limit; otherwise preserve the multi-file report and state the fallback reason.
+- `pack REPORT --preview [--single-file] [--output OUTPUT] [--json]` validates and reads the same immutable assets, applies the same policy, and constructs the requested HTML without writing files. Its `verificationLogs` rows contain only relative `path`, `directory`, `zip`, and `singleFile` destinations. Standalone `report.json` retains references, not log text.
+- Preview derives `embedded` versus `reference-only` from the actual recursive exact-string substitutions. An unreferenced or invalid asset still fails strict validation. Its `singleFile` metadata reports actual whole-document bytes, the existing byte limit, and an `omissionReason` of `not-requested`, `size-limit`, or `null`. A policy failure retains exit `10` without preview artifacts.
+- Preview can omit `--output` to inspect content alone. A supplied output receives the normal containment, symlink, immutable-report, and existing-target checks without creating or reserving it. Later I/O, permissions, or races can still prevent a normal pack.
+- Preview JSON and human output omit log bodies, data URIs, absolute paths, command arguments, and configuration content. Preview errors retain the diagnostic ID and exit code but use a fixed message and omit free-form details. Normal pack output and error contracts are unchanged.
 
 ### 13.13 `feedback`
 
@@ -3486,7 +3493,7 @@ The primary comparison is base versus head. Approved-baseline operation is an ad
 
 - `ci.yml` produces deterministic review artifacts for both required Bun versions.
 - `distribution-candidate.yml` builds helpers on matching `darwin-arm64`, `darwin-x64`, `linux-arm64`, and `linux-x64` GitHub-hosted runners, then assembles and verifies one candidate without registry-write or OIDC permission.
-- Node 22 and Node 24 install only the exact generated CLI/helper tarballs in isolated offline directories.
+- Node 22, Node 24, and Node 26 install only the exact generated CLI/helper tarballs in isolated offline directories.
 - Candidate generation binds every npm tarball and the deterministic Plugin archive by SHA-256, byte size, executable mode where applicable, and npm SHA-512 integrity.
 - `release.yml` requires an annotated version tag at the exact `main` commit, reruns the candidate, and confines trusted publication to the protected `release` environment. It publishes helpers before the CLI, accepts an existing immutable npm version only when integrity matches exactly, runs native published-package smoke, and exposes GitHub Release assets only after a draft upload completes.
 - CI and release preflight scan the selected public history for private local paths and secrets. Tag rules protect `refs/tags/v*` creation, update, and deletion.
@@ -3644,7 +3651,7 @@ Phases define implementation order, not a reduction of final scope.
 
 - English living canonical design;
 - synchronized English, Japanese, and Simplified Chinese READMEs;
-- locked Nix development shell with Node 24 and Bun;
+- locked Nix development shell with Node 26 and Bun;
 - The exact policy-pinned Safe-chain resolved from the standard user installation by the repository wrapper, without an absolute-path setting, and verified against a pinned official platform SHA-256 before its first execution;
 - monorepo scaffold;
 - JSON Schemas;
@@ -3853,7 +3860,7 @@ The v1 source implementation maps every item below to an automated gate or an ex
 20. Evidence links in Agent answers return to the original diff or view.
 21. Stale and orphaned states remain unambiguous after report updates.
 22. The English canonical design, release guide, and all three READMEs remain synchronized and reviewed in the pull request.
-23. Node 24, both required Bun versions, the exact policy-pinned Safe-chain, both hosts, and the release-candidate layout pass their full gates.
+23. Node 26, both required Bun versions, the exact policy-pinned Safe-chain, both hosts, and the release-candidate layout pass their full gates.
 
 Phase 6 adds executable coverage for all §46.25 fixtures, the three-item return-to-session acceptance scenario on both hosts, explicit unsupported-bridge fallback, localhost API boundaries, and independent review-state semantics. The synchronized `v0.3.0`, `v0.3.1`, and `v0.3.2` releases satisfied the public gates on 2026-08-21, 2026-08-24, and 2026-08-31 respectively: normal pull-request review, successful remote CI and multi-platform candidate evidence, protected GitHub configuration, OIDC registry publication, verified GitHub Release assets, promoted-Plugin verification, and isolated public Git installs on both hosts. Each later release requires the same separate authorizations and evidence.
 
@@ -4804,7 +4811,7 @@ The implementation keeps the preview separate from storage, writes inbox/batch/c
 
 A feature outside this definition is accepted only when it makes review decisions faster, strengthens the relationship between a question and its evidence, increases evidence reliability, or improves security.
 
-The synchronized public CLI and Git Plugin version `0.3.6` satisfies this definition through local immutable reports, mutable review generations, and a same-project/same-session Marketplace MCP broker, with `return-to-session` as the host-neutral feedback path. The `v0.3.6` tag publication, Plugin promotion, and public Git smoke were separately authorized and verified; every later version requires new authorization. Direct same-session submission and a shared remote review store remain optional future capabilities.
+The verified public CLI and Git Plugin version `0.3.6` satisfies this definition through local immutable reports, mutable review generations, and a same-project/same-session Marketplace MCP broker, with `return-to-session` as the host-neutral feedback path. The `v0.3.6` tag publication, Plugin promotion, and public Git smoke were separately authorized and verified; every later version requires new authorization. Direct same-session submission and a shared remote review store remain optional future capabilities.
 
 ---
 
@@ -4812,6 +4819,8 @@ The synchronized public CLI and Git Plugin version `0.3.6` satisfies this defini
 
 | Entry ID                                   | Version | Date       | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | ------------------------------------------ | ------: | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| design-v4.2-v0.3.8-maintenance             |     4.2 | 2026-11-18 | Prepare reviewed runtime, report UI, and build-tool updates in a two-phase patch release while preserving the verified public Git Plugin.                                                                                                                                                                                                                                                                                                                 |
+| design-v4.1-v0.3.7-maintenance             |     4.1 | 2026-10-29 | Prepare reviewed dependency and toolchain updates with synchronized CLI, Plugin, and exact MCP pins; retain prior public availability until all release gates complete.                                                                                                                                                                                                                                                                                   |
 | design-v4.0-v0.3.6-public-release          |     4.0 | 2026-10-05 | Record protected publication, candidate-matching npm and GitHub assets, source-bound provenance, promoted aggregate Plugin, and isolated public Git installs on both hosts.                                                                                                                                                                                                                                                                               |
 | design-v3.9-v0.3.6-review-workflow         |     3.9 | 2026-10-05 | Prepare synchronized feedback, range-comment and verification-evidence release; retain prior verified availability until publication and live Plugin gates complete.                                                                                                                                                                                                                                                                                      |
 | design-v3.8-v0.3.5-public-release          |     3.8 | 2026-09-17 | Record protected publication, candidate-matching assets and provenance, promoted aggregate Plugin, and isolated public Git installation verification.                                                                                                                                                                                                                                                                                                     |

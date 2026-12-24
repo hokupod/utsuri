@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, test } from "bun:test";
+import { execFileSync } from "node:child_process";
 import {
   cpSync,
+  chmodSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
@@ -18,6 +20,8 @@ import {
   verifyPluginDistribution
 } from "../../scripts/plugin-distribution.mjs";
 
+import { createPromotionUpdates } from "../../scripts/plugin-promote.mjs";
+
 const temporaryRoots: string[] = [];
 
 afterEach(() => {
@@ -26,7 +30,7 @@ afterEach(() => {
   }
 });
 
-function fixtureRoot(): string {
+function fixtureRoot(options: { staged?: boolean } = {}): string {
   const root = mkdtempSync(join(tmpdir(), "utsuri-plugin-distribution-test-"));
   temporaryRoots.push(root);
   const files = [
@@ -45,7 +49,53 @@ function fixtureRoot(): string {
   for (const relativePath of canonicalSkillFiles) {
     copyFile(`skills/utsuri-review/${relativePath}`, root);
   }
+  if (options.staged) restorePublishedSurface(root);
+  else {
+    const version = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
+    for (const update of createPromotionUpdates({ version }, root)) {
+      writeFileSync(update.path, update.next);
+    }
+  }
   return root;
+}
+
+function restorePublishedSurface(root: string): void {
+  const git = (args: string[]) => execFileSync("git", ["-C", repositoryRoot, ...args]);
+  const anchor = JSON.parse(
+    git(["show", "origin/main:docs/compatibility/plugin-runtime.json"]).toString("utf8")
+  ).publicGitVerification;
+  const paths = [
+    "plugins/utsuri",
+    ".agents/plugins/marketplace.json",
+    ".claude-plugin/marketplace.json",
+    "docs/compatibility/plugin-runtime.json"
+  ];
+  const entries = git(["ls-tree", "-r", "-z", anchor.sourceCommit, "--", ...paths])
+    .toString("utf8")
+    .split("\0")
+    .filter(Boolean);
+  rmSync(join(root, "plugins/utsuri"), { recursive: true, force: true });
+  for (const entry of entries) {
+    const match = /^(100644|100755) blob ([a-f0-9]{40})\t(.+)$/u.exec(entry);
+    if (!match) throw new Error("Published fixture requires regular Git blobs");
+    const [, mode, objectId, relativePath] = match;
+    if (!mode || !objectId || !relativePath) throw new Error("Incomplete published fixture entry");
+    const destination = join(root, relativePath);
+    mkdirSync(dirname(destination), { recursive: true });
+    writeFileSync(destination, git(["cat-file", "blob", objectId]), {
+      mode: Number.parseInt(mode.slice(3), 8)
+    });
+  }
+  mutateJson(root, "docs/compatibility/plugin-runtime.json", (value) => {
+    value.publicGitVerification = anchor;
+  });
+  const parts = anchor.pluginVersion.split(".");
+  parts[2] = String(BigInt(parts[2]) + 1n);
+  for (const name of ["package.json", "packages/cli/package.json"]) {
+    mutateJson(root, name, (value) => {
+      value.version = parts.join(".");
+    });
+  }
 }
 
 function copyFile(relativePath: string, root: string): void {
@@ -64,14 +114,70 @@ function mutateJson(root: string, relativePath: string, mutate: (value: any) => 
 }
 
 describe("Git Marketplace Plugin distribution", () => {
+  test("keeps the verified published Git surface intact while the next CLI is staged", () => {
+    const root = fixtureRoot({ staged: true });
+    const { distribution } = JSON.parse(
+      readFileSync(join(root, "docs/compatibility/plugin-runtime.json"), "utf8")
+    );
+    const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+    expect(verifyPluginDistribution({ root })).toMatchObject({
+      pluginVersion: distribution.pluginVersion,
+      cliVersion: distribution.cliVersion,
+      sourceCliVersion: version,
+      publicationStage: "cli-candidate-with-published-git-plugin"
+    });
+  });
+
+  test("rejects changed public Plugin bytes and modes during CLI staging", () => {
+    for (const change of ["bytes", "mode"]) {
+      const root = fixtureRoot({ staged: true });
+      const name = join(root, "plugins/utsuri/skills/utsuri-review/SKILL.md");
+      if (change === "bytes") writeFileSync(name, `${readFileSync(name, "utf8")}\n`);
+      else chmodSync(name, 0o755);
+      const legacyOptions = { root, allowRootReleaseSkew: true };
+      expect(() => verifyPluginDistribution(legacyOptions)).toThrow(
+        "verified public Git Plugin preimage"
+      );
+    }
+  });
+
+  test("rejects an edited publication anchor and a staged CLI downgrade", () => {
+    const root = fixtureRoot({ staged: true });
+    mutateJson(root, "docs/compatibility/plugin-runtime.json", (value) => {
+      value.publicGitVerification.sourceCommit = "f".repeat(40);
+    });
+    expect(() => verifyPluginDistribution({ root })).toThrow(
+      "preserve main's verified public Git record"
+    );
+    const candidate = JSON.parse(readFileSync(join(root, "package.json"), "utf8")).version;
+    for (const version of ["0.0.0", `${candidate}-beta.1`, `${candidate}\n`]) {
+      const downgraded = fixtureRoot({ staged: true });
+      for (const name of ["package.json", "packages/cli/package.json"]) {
+        mutateJson(downgraded, name, (value) => {
+          value.version = version;
+        });
+      }
+      expect(() => verifyPluginDistribution({ root: downgraded })).toThrow("newer stable CLI");
+    }
+  });
+
+  test("refuses Skill synchronization before verified post-publication promotion", () => {
+    const root = fixtureRoot({ staged: true });
+    const name = join(root, "plugins/utsuri/skills/utsuri-review/SKILL.md");
+    const before = readFileSync(name);
+    expect(() => syncPluginSkill(root)).toThrow("verified post-publication promotion");
+    expect(readFileSync(name)).toEqual(before);
+  });
+
   test("accepts the exact bounded inventory and exact CLI pin", () => {
     const root = fixtureRoot();
+    const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
     const result = verifyPluginDistribution({ root });
     expect(result).toMatchObject({
       pluginId: "utsuri@utsuri",
-      pluginVersion: "0.3.6",
+      pluginVersion: version,
       packageName: "@utsu-ri/cli",
-      cliVersion: "0.3.6",
+      cliVersion: version,
       sourcePath: "./plugins/utsuri"
     });
   });

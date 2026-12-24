@@ -25,9 +25,13 @@ Use it when a code or UI change needs a durable report, a clear list of review g
 <!-- availability:git-marketplace-cli-and-plugin-public -->
 <!-- support-contract:macos-linux-windows-unsupported -->
 
-The current release has passed publication and isolated Git Plugin installation checks on both supported hosts; see the evidence in the [release guide](https://github.com/hokupod/utsuri/blob/main/docs/release.md).
+The Git Plugin keeps using its pinned CLI version until promotion, even when a new CLI release updates bundled dependencies.
 
-The current public Git source contains a verified Git Plugin whose exact `@utsu-ri/cli` release is published. The commands below install that public source; the Plugin executes only its matching complete SemVer. Do not substitute `latest`, a range, or another package.
+The current CLI and Git Plugin are published and have passed public-source installation, MCP, and lifecycle checks. The release guide and runtime compatibility record retain the exact source commits, host versions, and verification scope.
+
+CLI/aggregate publication and Git Marketplace Plugin updates are verified in separate stages. The Git Plugin stays pinned to its verified published CLI while the next candidate is prepared. See the [release guide](https://github.com/hokupod/utsuri/blob/main/docs/release.md) for current availability.
+
+The commands below install the Git Marketplace Plugin. It executes only its matching complete CLI SemVer, never `latest`, a range, or another package.
 
 - A Codex or Claude Code release listed in the [runtime compatibility record](https://github.com/hokupod/utsuri/blob/main/docs/compatibility/plugin-runtime.json).
 - macOS or Linux, Node.js 22 or later, and `npx` for first MCP startup.
@@ -123,6 +127,8 @@ The report preserves source identity, evidence hashes, and review gaps so anothe
 - **Range comments** use line-number selection followed by Shift-click on the same file and before/after side, in unified or side-by-side diffs. Ranges survive reload, review export/import and Feedback Batches.
 - **Feedback Batch** can be collapsed without changing review data. Saved previews follow ready/consumed/answered state, link to the corresponding answer, and stop offering a handoff after consumption. New answers start unread; a visible answer becomes read after 700 ms. Manual unread lasts until the answer leaves the viewport and is viewed again, or is reopened after navigation.
 - **Registered verification results** distinguish unit tests, typecheck, lint, build, application E2E and external services. Annotations can include SHA, argv, exit code, passed count, warnings, environment and hashed text logs. Logs under `verification/` become immutable report assets; author reports and log attachments remain distinguishable. Local or mock success never promotes visual coverage to `PASS`.
+
+- **Pack preview** is included in the CLI candidate. The Git Plugin retains its verified CLI pin until promotion. It shows where verification logs would go before you share a report. Run `utsuri pack RUN/report --preview --single-file --json` to list relative log paths in the ZIP, report directory, and single HTML without writing files or showing log text. It reports actual HTML bytes and size-limit omissions; standalone `report.json` keeps references only. `--output` is optional for preview and checks a supplied destination without reserving it. A preview does not guarantee a later write will succeed.
 
 <a id="security-privacy"></a><!-- section:security-privacy -->
 

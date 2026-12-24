@@ -25,9 +25,13 @@ Utsuri は Git の変更を、コード・ブラウザキャプチャ・構造�
 <!-- availability:git-marketplace-cli-and-plugin-public -->
 <!-- support-contract:macos-linux-windows-unsupported -->
 
-現在のリリースは公開検証と、対応する両ホストの分離環境での Git Plugin インストール検証を完了しています。証拠は[リリースガイド](https://github.com/hokupod/utsuri/blob/main/docs/release.md)を確認してください。
+新しい CLI で同梱の依存ライブラリが更新されても、Git Plugin は昇格まで固定済みの CLI を使い続けます。
 
-現在の公開 Git ソースには、対応する `@utsu-ri/cli` release が公開済みで、その完全な SemVer に固定された検証済み Git Plugin が含まれます。以下のコマンドはその公開ソースをインストールし、Plugin は対応する完全な SemVer だけを実行します。`latest`、version range、別 package へ置き換えないでください。
+現在の CLI と Git Plugin を公開し、公開 source からの導入、MCP、ライフサイクル動作を検証済みです。正確な source commit、ホストのバージョン、検証範囲は、リリースガイドと runtime compatibility record に記録しています。
+
+CLI・aggregate Plugin の公開と Git Marketplace Plugin の更新は、別々の段階で検証します。Git Plugin は公開確認済みの CLI に固定され、次の候補版を準備している間もその版を利用します。公開状況は[リリースガイド](https://github.com/hokupod/utsuri/blob/main/docs/release.md)を確認してください。
+
+以下のコマンドは Git Marketplace Plugin をインストールします。対応する完全な SemVer の CLI だけを実行し、`latest`、version range、別 package へは置き換えません。
 
 - [runtime compatibility record](https://github.com/hokupod/utsuri/blob/main/docs/compatibility/plugin-runtime.json) に記載された Codex または Claude Code release。
 - macOS または Linux、Node.js 22 以降、および MCP 初回起動に使う `npx`。
@@ -123,6 +127,8 @@ Utsuri は何もインストールせず、最初に利用可能な capability �
 - **範囲コメント** は、同じファイル・before/after の同じ側の行番号をクリックし、Shiftクリックで終点を指定します。統合表示・左右表示に対応し、再読み込み、レビューexport/import、Feedback Batchでも範囲を保持します。
 - **Feedback Batch** は、データを変更せず折りたたみ・再展開できます。保存済みプレビューはready/consumed/answeredへ追従し、対応する回答へ移動でき、処理開始後は引き継ぎ操作を表示しません。新着回答は未読で、本文が画面に700ミリ秒表示されると既読になります。手動で未読へ戻した回答は、画面外へ移動して再閲覧するか、画面移動後に再び開くまで未読を保持します。
 - **登録した検証結果** は、単体テスト・型チェック・Lint・ビルド・アプリE2E・外部サービスを区別します。annotationsにSHA、argv、終了コード、成功数、警告、環境、ハッシュ付きテキストログを登録できます。`verification/` のログをimmutableなreport資産に組み込み、作者申告とログ添付を区別します。ローカル・モックの成功で画面カバレッジを`PASS`へ変更しません。
+
+- **Pack プレビュー** は CLI の候補版に含まれます。Git Plugin は切り替えの検証が済むまで、確認済みの CLI を引き続き使います。共有前に検証ログの同梱先を確認できます。`utsuri pack RUN/report --preview --single-file --json` は ZIP・report ディレクトリ・単一 HTML の相対ログパスを一覧し、ファイルを書き込まずログ本文も表示しません。実 HTML のバイト数とサイズ上限による省略を示し、単独の `report.json` は参照だけを保持します。プレビューでは `--output` を省略でき、指定時は予約や作成をせず出力先を検証します。後の書き込み成功を保証するものではありません。
 
 <a id="security-privacy"></a><!-- section:security-privacy -->
 

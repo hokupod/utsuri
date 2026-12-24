@@ -5,19 +5,19 @@
     "claude": "2.1.220"
   },
   "distribution": {
-    "pluginVersion": "0.3.6",
-    "cliVersion": "0.3.6",
-    "mcpPackagePin": "@utsu-ri/cli@0.3.6"
+    "pluginVersion": "0.3.8",
+    "cliVersion": "0.3.8",
+    "mcpPackagePin": "@utsu-ri/cli@0.3.8"
   },
   "publicGitVerification": {
-    "verifiedAt": "2026-10-05",
+    "verifiedAt": "2026-11-18",
     "source": "hokupod/utsuri",
-    "sourceCommit": "adf875f0fbb398202a93500b3ec47e0aa78e869a",
-    "pluginVersion": "0.3.6",
-    "cliPackage": "@utsu-ri/cli@0.3.6",
+    "sourceCommit": "81b94d2b4240e6ed8383daefac36eeedd68a1105",
+    "pluginVersion": "0.3.8",
+    "cliPackage": "@utsu-ri/cli@0.3.8",
     "hosts": {
       "codex": {
-        "version": "0.151.0",
+        "version": "0.169.0",
         "contract": {
           "sourceCommitVerified": true,
           "packagePinned": true,
@@ -32,7 +32,7 @@
         }
       },
       "claude": {
-        "version": "2.1.251",
+        "version": "2.1.325",
         "contract": {
           "sourceCommitVerified": true,
           "packagePinned": true,

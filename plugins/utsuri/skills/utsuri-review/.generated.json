@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "generator": "scripts/plugin-distribution.mjs",
-  "cliPackagePin": "@utsu-ri/cli@0.3.6",
-  "canonicalSha256": "1b85a96245aacbd3bcf23a0207ba832908cc01aff611a41abbc2efe39c8f5391",
+  "cliPackagePin": "@utsu-ri/cli@0.3.8",
+  "canonicalSha256": "eb1097f17dc4e50fa231e732397416229b3e066ff4f7274111513ca3b31cc11b",
   "files": {
     "SKILL.md": {
       "sourceSha256": "dfa193569c947abfb4b9a81f3ae77511b904133aad8965af85f54306839aad3e",
-      "generatedSha256": "324cb18ac16008ab2a6794da374d1ce7ab97e5f7d52a76597594a6f8e1525169"
+      "generatedSha256": "a5c0384ff73661cd301243f9fa8bf98a3acc6e99a3d2e9ab93ead21c68e19fec"
     },
     "agents/openai.yaml": {
       "sourceSha256": "cec07fd1b327d962f7f26ac944a7c099804d646180e637497e89728bd3898841",
@@ -14,15 +14,15 @@
     },
     "references/capture-modes.md": {
       "sourceSha256": "1f2ade08185b0ecd20162d49da15e9370b9e9c77213ab3d6a373ce5192d7cdca",
-      "generatedSha256": "ffc348a0ad24ff6d5bfa99393febf3fdbcfe5a7aa9ce1374ed902bc79c121650"
+      "generatedSha256": "5f8ab19f9ac1eaf503e588b0b6b6487b4bc41d2e81bb5649a79a7c8ef8d410e2"
     },
     "references/cli-contract.md": {
       "sourceSha256": "c1ff0b52787323968f7bc6763cd7eaecb802f217db6578e61934624022ad169d",
-      "generatedSha256": "a22f79a0f9c838273b89069fd7bf9121dc87748ea61088b0994bf3689e9a1d83"
+      "generatedSha256": "d65881a68891c69aea1c5ce4e8ffb789f70416813af369b81fe2491aebfd02f8"
     },
     "references/distribution.md": {
-      "sourceSha256": "5cb5ee799956aefd939800341f817d4c0e5361c4a50eae3ebc1e14da051f3099",
-      "generatedSha256": "5cb5ee799956aefd939800341f817d4c0e5361c4a50eae3ebc1e14da051f3099"
+      "sourceSha256": "9dbb0a25fd092e2d4eabad98a7c8139f17b7ab5141edb3d5496a2fd20a29507f",
+      "generatedSha256": "9dbb0a25fd092e2d4eabad98a7c8139f17b7ab5141edb3d5496a2fd20a29507f"
     },
     "references/failure-continuation.md": {
       "sourceSha256": "4a2df6ed64bf7d3a79b94bc35ec379dca6b6e163d21c0acdae17f913293ff05f",
@@ -30,11 +30,11 @@
     },
     "references/feedback.md": {
       "sourceSha256": "2eac33f41d27d9a8f9d59bb3c41b0ec5a48c01d65664922043ff4ecf4ae656df",
-      "generatedSha256": "65a2437c51937e8b2c9520e552faffc62dcc5cafa53cf446e512bee773b44f81"
+      "generatedSha256": "b92d8aceecb7e3dbc11e8fada63979771686f49be70aaf8fd93d1e5c2195d34e"
     },
     "references/review-state.md": {
       "sourceSha256": "802687df68bea76e7b7f70229fe80c3906df5892a3aa6c83345b935842ec2a70",
-      "generatedSha256": "272ec4419bbbd75352bc53debd01c2464c0d336785815a0a9fe861e6673ec1a7"
+      "generatedSha256": "c81b6e14075f1f8eaeb54368ad3937bc20dcc8d9c12f519099b8ab99d2edf119"
     },
     "references/security.md": {
       "sourceSha256": "a622a6d53aaf5ff3ddccde5d18ddfb2b3738251a0c2424975be809f3c4168ba5",
