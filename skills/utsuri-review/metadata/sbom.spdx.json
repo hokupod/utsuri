@@ -5,7 +5,7 @@
     "creators": ["Tool: Utsuri SBOM generator 1"]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://github.com/hokupod/utsuri/sbom/0.3.12/23b5fe0df9b461fa796153d9f4a6081b2887b809e63f0886f5fdf4f84fd5a3b9",
+  "documentNamespace": "https://github.com/hokupod/utsuri/sbom/0.3.12/d552bdf7ef72036d5a84a8164cba1d093847006eb30f4db23c28876f5de01f9b",
   "name": "utsuri-0.3.12",
   "packages": [
     {
@@ -13,7 +13,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "6cdf4d99329f353930b68987a5f11fb536c29ed6cfd62f66c4ca7d8ab14ca578"
+          "checksumValue": "38d23a0d5287fa90b957006ec039df5b55ebdb24fabfaa2c77231f54995cbbe9"
         }
       ],
       "downloadLocation": "NOASSERTION",
@@ -168,11 +168,11 @@
       "versionInfo": "8.0.0"
     },
     {
-      "SPDXID": "SPDXRef-Package-playwright-core-1.65.2",
+      "SPDXID": "SPDXRef-Package-playwright-core-1.66.1",
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "687bbd178e8cc7985af62881f952d931452d7b1dcf070e1a9bd307a6d734217689873fbee985ec1fde9e1324e1c02c0c90852207c4dd65cc17aa76f7c4a0f398"
+          "checksumValue": "94fe5e7c097e8185a29c0c58e7bc3d366af1f38286e714f1c0d90ca7ec328041555c72cb8d222856a46a5b40e02652dc4ddaf8a8e2a3ca2c8c6f7b4b1f124102"
         }
       ],
       "downloadLocation": "NOASSERTION",
@@ -181,9 +181,9 @@
       "licenseDeclared": "Apache-2.0",
       "name": "playwright-core",
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "3312e7dac5e467dc91601370134591fbc1c65ee2"
+        "packageVerificationCodeValue": "f2f2f5798468f512a79df0fff7fcad658b571be4"
       },
-      "versionInfo": "1.65.2"
+      "versionInfo": "1.66.1"
     },
     {
       "SPDXID": "SPDXRef-Package-pngjs-7.0.0",
@@ -302,7 +302,7 @@
       "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.12"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-playwright-core-1.65.2",
+      "relatedSpdxElement": "SPDXRef-Package-playwright-core-1.66.1",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.12"
     },
