@@ -52,6 +52,7 @@ var __toESM2 = (mod, isNodeMode, target) => (target = mod != null ? __create2(__
   isNodeMode || !mod || !mod.__esModule ? __defProp2(target, "default", { value: mod, enumerable: true }) : target,
   mod
 ));
+var __toCommonJS2 = (mod) => __copyProps2(__defProp2({}, "__esModule", { value: true }), mod);
 
 // node_modules/.bun/playwright-core@1.66.1/node_modules/playwright-core/lib/bootstrap.js
 var require_bootstrap = __commonJS2({
@@ -73,12 +74,12 @@ var require_bootstrap = __commonJS2({
       }
       return to;
     };
-    var __toCommonJS2 = (mod) => __copyProps3(__defProp3({}, "__esModule", { value: true }), mod);
+    var __toCommonJS3 = (mod) => __copyProps3(__defProp3({}, "__esModule", { value: true }), mod);
     var bootstrap_exports = {};
     __export3(bootstrap_exports, {
       processExit: () => processExit
     });
-    module3.exports = __toCommonJS2(bootstrap_exports);
+    module3.exports = __toCommonJS3(bootstrap_exports);
     var minimumMajorNodeVersion = 20;
     var currentNodeVersion = process.versions.node;
     var major = +currentNodeVersion.split(".")[0];
@@ -262,7 +263,7 @@ var require_utilsBundle = __commonJS2({
       isNodeMode || !mod || !mod.__esModule ? __defProp3(target, "default", { value: mod, enumerable: true }) : target,
       mod
     ));
-    var __toCommonJS2 = (mod) => __copyProps3(__defProp3({}, "__esModule", { value: true }), mod);
+    var __toCommonJS3 = (mod) => __copyProps3(__defProp3({}, "__esModule", { value: true }), mod);
     var require_styles = __commonJS3({
       "node_modules/colors/lib/styles.js"(exports22, module22) {
         var styles = {};
@@ -46392,7 +46393,7 @@ ${end.comment}` : end.comment;
       z: () => zod_exports,
       zodToJsonSchema: () => zodToJsonSchema
     });
-    module3.exports = __toCommonJS2(utilsBundle_exports);
+    module3.exports = __toCommonJS3(utilsBundle_exports);
     var import_safe = __toESM3(require_safe());
     var import_debug4 = __toESM3(require_src());
     var iniLibrary = __toESM3(require_ini());
@@ -92166,6 +92167,38 @@ data:
     var getStream2 = getStreamAsString;
     var httpProxyAgent = HttpsProxyAgent2;
     var socksProxyAgent = SocksProxyAgent2;
+  }
+});
+
+// utsuri-optional:chromium-bidi
+var chromium_bidi_exports = {};
+__export2(chromium_bidi_exports, {
+  BidiMapper: () => BidiMapper
+});
+var BidiMapper;
+var init_chromium_bidi = __esm2({
+  "utsuri-optional:chromium-bidi"() {
+    BidiMapper = { BidiServer: class {
+      static createAndStart() {
+        throw new Error("WebDriver BiDi is not supported by the Utsuri bundle");
+      }
+    } };
+  }
+});
+
+// utsuri-optional:chromium-bidi/out/Default/gen/src/cdp/CdpConnection.js
+var CdpConnection_exports = {};
+__export2(CdpConnection_exports, {
+  MapperCdpConnection: () => MapperCdpConnection
+});
+var MapperCdpConnection;
+var init_CdpConnection = __esm2({
+  "utsuri-optional:chromium-bidi/out/Default/gen/src/cdp/CdpConnection.js"() {
+    MapperCdpConnection = class {
+      constructor() {
+        throw new Error("WebDriver BiDi is not supported by the Utsuri bundle");
+      }
+    };
   }
 });
 
@@ -138347,8 +138380,8 @@ ${remoteDebuggingHint(channel)}`);
       let bidiMapper;
       let bidiCdpConnectionModule;
       try {
-        bidiMapper = __require("chromium-bidi").BidiMapper;
-        bidiCdpConnectionModule = __require("chromium-bidi/out/Default/gen/src/cdp/CdpConnection.js");
+        bidiMapper = (init_chromium_bidi(), __toCommonJS2(chromium_bidi_exports)).BidiMapper;
+        bidiCdpConnectionModule = (init_CdpConnection(), __toCommonJS2(CdpConnection_exports));
       } catch (error) {
         throw error;
       }
