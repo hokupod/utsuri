@@ -31,10 +31,15 @@ function createRuntimeBundleStubs(additionalDependencyInputs) {
           namespace: "utsuri-optional"
         })
       );
-      build.onResolve({ filter: /^chromium-bidi\/lib\/cjs\// }, (args) => ({
-        path: args.path,
-        namespace: "utsuri-optional"
-      }));
+      build.onResolve(
+        {
+          filter: /^chromium-bidi(?:\/out\/Default\/gen\/src\/cdp\/CdpConnection\.js)?$/
+        },
+        (args) => ({
+          path: args.path,
+          namespace: "utsuri-optional"
+        })
+      );
       build.onLoad({ filter: /.*/, namespace: "utsuri-optional" }, (args) => {
         if (
           new Set([
@@ -47,10 +52,10 @@ function createRuntimeBundleStubs(additionalDependencyInputs) {
         ) {
           return { contents: 'throw new Error("Optional Playwright integration is not bundled");' };
         }
-        if (args.path.endsWith("BidiMapper")) {
+        if (args.path === "chromium-bidi") {
           return {
             contents:
-              'export class BidiServer { static createAndStart() { throw new Error("WebDriver BiDi is not supported by the Utsuri bundle"); } }'
+              'export const BidiMapper = { BidiServer: class { static createAndStart() { throw new Error("WebDriver BiDi is not supported by the Utsuri bundle"); } } };'
           };
         }
         return {
