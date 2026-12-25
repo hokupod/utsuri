@@ -11,7 +11,7 @@
   },
   "safeChain": {
     "version": "1.5.32",
-    "releaseUrl": "https://github.com/AikidoSec/safe-chain/releases/tag/1.5.31",
+    "releaseUrl": "https://github.com/AikidoSec/safe-chain/releases/tag/1.5.32",
     "discovery": "standard-user-install",
     "relativeExecutable": ".safe-chain/bin/safe-chain",
     "allowEnvironmentOverride": false,
@@ -22,10 +22,10 @@
       "linux-x64": "safe-chain-linux-x64"
     },
     "sha256": {
-      "darwin-arm64": "30619ff44cb321956891e4c4a4ad74dd1934a8dcae4d0941776bd59395dca556",
-      "darwin-x64": "09f3d4ecd93d70f24a09b8742d810cc277d7a5477caf1d9ea1d173bc7d9a2a84",
-      "linux-arm64": "626df9df531808ac65b0878f3b31df075178fa22a12a5891e433e590083a710b",
-      "linux-x64": "1a60a70a03abe80853623a9ae0ae33ef03ec93fa05f021962109b1d3b14b95f8"
+      "darwin-arm64": "ebd34c58be6e9d6b6dae5e8f18d31263130039bddb20418a4276f268fbf7be4c",
+      "darwin-x64": "cb1ddc9a258d66c617e3bd40c04763135ee58f8ff4e6a122d2d56641ebfc9bb3",
+      "linux-arm64": "3fe31edfdf8e92c82ff5eef9a69d92f1ced94be8e8985ac13f710cd604e03749",
+      "linux-x64": "fc92bc6af8fe735a8a813737efb15d3795c3daf7b871ee97c7d85cc36f4058e5"
     }
   },
   "browser": {
