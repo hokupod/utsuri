@@ -10,14 +10,14 @@
     "mcpPackagePin": "@utsu-ri/cli@0.3.12"
   },
   "publicGitVerification": {
-    "verifiedAt": "2026-11-18",
+    "verifiedAt": "2026-12-26",
     "source": "hokupod/utsuri",
-    "sourceCommit": "81b94d2b4240e6ed8383daefac36eeedd68a1105",
-    "pluginVersion": "0.3.8",
-    "cliPackage": "@utsu-ri/cli@0.3.8",
+    "sourceCommit": "a3ed4206f5a4718dc26b58f0b6d779c4ba8c0a8a",
+    "pluginVersion": "0.3.12",
+    "cliPackage": "@utsu-ri/cli@0.3.12",
     "hosts": {
       "codex": {
-        "version": "0.169.0",
+        "version": "0.179.0",
         "contract": {
           "sourceCommitVerified": true,
           "packagePinned": true,
@@ -28,11 +28,14 @@
           "toolsListed": true,
           "disabledStopsMcp": true,
           "removed": true,
-          "removedStopsMcp": true
+          "removedStopsMcp": true,
+          "installedFilesMatch": true,
+          "brokerVersionVerified": true,
+          "disabled": true
         }
       },
       "claude": {
-        "version": "2.1.325",
+        "version": "2.1.354",
         "contract": {
           "sourceCommitVerified": true,
           "packagePinned": true,
@@ -42,7 +45,12 @@
           "mcpDiscovered": true,
           "mcpConnected": true,
           "disabled": true,
-          "removed": true
+          "removed": true,
+          "installedFilesMatch": true,
+          "brokerVersionVerified": true,
+          "toolsListed": true,
+          "disabledStopsMcp": true,
+          "removedStopsMcp": true
         }
       }
     }
