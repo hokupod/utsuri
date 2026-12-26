@@ -25,7 +25,7 @@ Utsuri 将 Git 变更转换为本地审查，把代码、浏览器截图、结�
 <!-- availability:git-marketplace-cli-and-plugin-public -->
 <!-- support-contract:macos-linux-windows-unsupported -->
 
-CLI 与聚合版 Plugin 的候选版本包含更新后的 Playwright。Git Plugin 在切换前仍使用固定的已发布 CLI 版本。
+已发布的 CLI 与聚合版 Plugin 包含更新后的 Playwright。Git Plugin 使用相同版本的 CLI。
 
 当前 CLI 与 Git Plugin 已发布，并通过公开源码安装、MCP 及生命周期检查。确切的源码提交、宿主版本与验证范围记录在发布指南和 runtime compatibility record 中。
 
