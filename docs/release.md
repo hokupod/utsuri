@@ -1,8 +1,8 @@
 # Utsuri release and distribution guide
 
-- **Current status**: CLI and aggregate Plugin `0.3.12` candidate; the published npm CLI is `0.3.11`; the verified Git Plugin retains `0.3.8`
-- **Public availability**: verified `0.3.11` npm packages and GitHub Release; isolated public Git Plugin installation on Codex and Claude Code remains at `0.3.8`
-- **Version source**: root `package.json` for CLI/aggregate candidates; exact Git Plugin manifests and `distribution` identity for the public Git surface
+- **Published release** includes the npm CLI `0.3.12` and the aggregate Plugin in [GitHub Release `v0.3.12`](https://github.com/hokupod/utsuri/releases/tag/v0.3.12).
+- **Proposed Git Plugin** in [PR #188](https://github.com/hokupod/utsuri/pull/188) is `0.3.12`. Both tracked MCP configurations pin `@utsu-ri/cli@0.3.12`.
+- **Last verified public Git Plugin** is `0.3.8`. Verification of `0.3.12` requires an approved merge followed by independent live checks on Codex and Claude Code.
 - **Publisher**: `hokupod`
 - **npm maintainer**: `hokupod-npm`
 - **License**: `AGPL-3.0-or-later`
@@ -17,7 +17,7 @@ Dependency maintenance may repair reviewed generated artifacts using the bounded
 
 `.github/workflows/release.yml` runs only after an operator pushes an annotated `v*` tag. It requires the tag to match the root and CLI versions and to point to the exact `origin/main` commit. Registry writes are confined to its protected `release` environment and use GitHub OIDC trusted publishing without an npm token.
 
-All five package identities are publicly available at `0.3.11`, which was published through the protected tag workflow. Tag creation and release-environment approval remain separate operator actions. A missing package identity or trusted-publisher configuration is release drift: stop and restore the protected configuration instead of falling back to a manual publish.
+The protected tag workflow published all five npm packages at `0.3.12`. Tag creation and release-environment approval remain separate operator actions. A missing package identity or trusted-publisher configuration is release drift: stop and restore the protected configuration instead of falling back to a manual publish.
 
 ## Two distribution surfaces and authorization
 
@@ -32,7 +32,7 @@ The previous Git Plugin is checked against its own published canonical Skill and
 
 After the target CLI is publicly verified, the promotion workflow and local `plugin-promote.mjs --version VERSION --write` transaction verify that exact public version before changing Git Plugin manifests, pin, generated Skill, catalogs, and distribution identity together. The source-change PR requires fresh CI and another exact-public-pin smoke. Public Git verification then records the promoted source commit, which may follow the annotated CLI release tag. Final synchronized availability requires both phases and live installation verification; no source change alone authorizes publication or promotion.
 
-The published npm CLI and release aggregate are `0.3.11`. The verified public Git Plugin remains at `0.3.8`; both tracked MCP pins are exactly `@utsu-ri/cli@0.3.8`. The Git Plugin was promoted and verified after protected publication of CLI `0.3.8`. The public Git record binds the promoted source commit separately from its immutable CLI release tag. Complete SemVer is mandatory; `latest`, tags, ranges, and workspace specifiers fail verification.
+The root `package.json` sets the CLI and aggregate Plugin version. The Git Plugin manifests and `distribution` in [the runtime record](compatibility/plugin-runtime.json) describe the proposed `0.3.12` promotion. In the same record, `publicGitVerification` identifies the last independently verified public Git source, commit `81b94d2` for Plugin `0.3.8` with `@utsu-ri/cli@0.3.8`. The public Git record binds the promoted source commit separately from its immutable CLI release tag. Complete SemVer is mandatory. Verification rejects `latest`, tags, ranges, and workspace specifiers.
 
 ## Package identities
 
