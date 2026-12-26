@@ -1,8 +1,7 @@
 # Utsuri release and distribution guide
 
 - **Published release** includes the npm CLI `0.3.13` and the aggregate Plugin in [GitHub Release `v0.3.13`](https://github.com/hokupod/utsuri/releases/tag/v0.3.13).
-- **Proposed Git Plugin** `0.3.13` pins `@utsu-ri/cli@0.3.13` in both tracked MCP configurations.
-- **Last verified public Git Plugin** is `0.3.12` from [PR #188](https://github.com/hokupod/utsuri/pull/188). Verification of `0.3.13` requires an approved merge followed by independent live installation and runtime checks on Codex and Claude Code.
+- **Verified public Git Plugin** `0.3.13` from [PR #191](https://github.com/hokupod/utsuri/pull/191) pins `@utsu-ri/cli@0.3.13` on both hosts.
 - **Publisher**: `hokupod`
 - **npm maintainer**: `hokupod-npm`
 - **License**: `AGPL-3.0-or-later`
@@ -32,7 +31,7 @@ The previous Git Plugin is checked against its own published canonical Skill and
 
 After the target CLI is publicly verified, the promotion workflow and local `plugin-promote.mjs --version VERSION --write` transaction verify that exact public version before changing Git Plugin manifests, pin, generated Skill, catalogs, and distribution identity together. The source-change PR requires fresh CI and another exact-public-pin smoke. Public Git verification then records the promoted source commit, which may follow the annotated CLI release tag. Final synchronized availability requires both phases and live installation verification; no source change alone authorizes publication or promotion.
 
-The root `package.json` sets the CLI and aggregate Plugin version. The Git Plugin manifests and `distribution` in the [runtime record](compatibility/plugin-runtime.json) identify the proposed Git Plugin `0.3.13`. The `publicGitVerification` entry records the independent installation checks at commit `a3ed4206` with `@utsu-ri/cli@0.3.12`. The public Git record binds the promoted source commit separately from its immutable CLI release tag. Complete SemVer is mandatory. Verification rejects `latest`, tags, ranges, and workspace specifiers.
+The root `package.json` sets the CLI and aggregate Plugin version. The Git Plugin manifests and `distribution` in the [runtime record](compatibility/plugin-runtime.json) identify the public Git Plugin `0.3.13`. The `publicGitVerification` entry records the independent installation checks at commit `92a381b7` with `@utsu-ri/cli@0.3.13`. The public Git record binds the promoted source commit separately from its immutable CLI release tag. Complete SemVer is mandatory. Verification rejects `latest`, tags, ranges, and workspace specifiers.
 
 ## Package identities
 
@@ -143,6 +142,19 @@ Ordinary `plugin:verify` validates the staged preimage against the recorded publ
 Commit, push, pull request, and merge remain further separate approvals. Only after the exact promoted source is merged and publicly reachable may an operator run live Git-source installation in isolated Codex and Claude configurations. Record the exact commit, host versions, package identity, and sanitized boolean results. Never copy raw session values, credentials, local paths, or support correspondence into repository evidence.
 
 No post-publication smoke may filter wrapper output to make invalid JSON appear valid.
+
+## Verified synchronized `0.3.13` release
+
+The protected release workflow published the CLI from tag `v0.3.13` at `b7045e8abe1492d5b82066cc9159fc5615d8cfd6`. [PR #191](https://github.com/hokupod/utsuri/pull/191) promoted the Git Plugin to `92a381b79da85cda1867d28733a6ea56f83d8078`.
+
+On 2026-12-27, Codex `0.179.0` and Claude Code `2.1.354` each fetched that commit from the public Git marketplace in an isolated profile.
+
+- Both hosts listed, installed, and enabled the Plugin. All 14 installed files matched the commit in bytes and modes, including the Skill and both MCP configurations.
+- Native `npx` started `@utsu-ri/cli@0.3.13`. Codex App Server discovered broker `0.3.13` and all six review tools. Claude Code reported `connected` through `mcp_status` with the same broker version and tools.
+- Codex used App Server `config/value/write` for disablement. Claude Code used `plugin disable`. Fresh processes on both hosts showed no Utsuri MCP after disablement and again after uninstallation. Both host CLIs removed their marketplaces.
+- The probes used synthetic session inputs without model inference, real credentials, or direct configuration or database edits.
+
+The [previous runtime record](https://github.com/hokupod/utsuri/blob/92a381b79da85cda1867d28733a6ea56f83d8078/docs/compatibility/plugin-runtime.json) preserves the `0.3.12` checks.
 
 ## Verified synchronized `0.3.12` release
 

@@ -25,7 +25,7 @@ Utsuri は Git の変更を、コード・ブラウザキャプチャ・構造�
 <!-- availability:git-marketplace-cli-and-plugin-public -->
 <!-- support-contract:macos-linux-windows-unsupported -->
 
-CLI と集約版 Plugin のリリース候補には更新版の Playwright が含まれます。Git Plugin は昇格まで公開済みの CLI を使い続けます。
+公開済みの CLI と集約版 Plugin には更新版の Playwright が含まれます。Git Plugin も同じ CLI バージョンを使用します。
 
 現在の CLI と Git Plugin を公開し、公開 source からの導入、MCP、ライフサイクル動作を検証済みです。正確な source commit、ホストのバージョン、検証範囲は、リリースガイドと runtime compatibility record に記録しています。
 

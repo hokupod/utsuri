@@ -14,8 +14,8 @@
 - **Implementation language**: TypeScript
 - **Development environment**: Bun
 - **Report UI**: a static application built with Svelte
-- **Maintenance publication**: The published npm CLI and aggregate Plugin are at `0.3.13`. The last independently verified public Git Plugin is `0.3.12`.
-- **v4.2 changes**: The proposed Git Plugin `0.3.13` pins `@utsu-ri/cli@0.3.13` on both hosts. The [two-phase release process](release.md) requires an approved merge and independent live verification before declaring synchronized availability.
+- **Maintenance publication**: The npm CLI, aggregate Plugin, and public Git Plugin are published at `0.3.13`.
+- **v4.2 changes**: Both Git MCP configurations pin `@utsu-ri/cli@0.3.13`. Codex and Claude Code passed the [public Git installation and lifecycle checks](release.md).
 
 ---
 

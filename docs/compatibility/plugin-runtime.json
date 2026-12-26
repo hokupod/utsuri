@@ -10,11 +10,11 @@
     "mcpPackagePin": "@utsu-ri/cli@0.3.13"
   },
   "publicGitVerification": {
-    "verifiedAt": "2026-12-26",
+    "verifiedAt": "2026-12-27",
     "source": "hokupod/utsuri",
-    "sourceCommit": "a3ed4206f5a4718dc26b58f0b6d779c4ba8c0a8a",
-    "pluginVersion": "0.3.12",
-    "cliPackage": "@utsu-ri/cli@0.3.12",
+    "sourceCommit": "92a381b79da85cda1867d28733a6ea56f83d8078",
+    "pluginVersion": "0.3.13",
+    "cliPackage": "@utsu-ri/cli@0.3.13",
     "hosts": {
       "codex": {
         "version": "0.179.0",
