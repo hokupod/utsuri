@@ -5,9 +5,9 @@
     "claude": "2.1.220"
   },
   "distribution": {
-    "pluginVersion": "0.3.12",
-    "cliVersion": "0.3.12",
-    "mcpPackagePin": "@utsu-ri/cli@0.3.12"
+    "pluginVersion": "0.3.13",
+    "cliVersion": "0.3.13",
+    "mcpPackagePin": "@utsu-ri/cli@0.3.13"
   },
   "publicGitVerification": {
     "verifiedAt": "2026-12-26",
