@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.13] - 2026-12-26
+
+### Changed
+
+- Update Playwright Core and the Playwright test runner to 1.66.1.
+- Update the bundled report UI to Svelte 5.63.0 and refresh report fixtures.
+- Update the primary CI toolchain to Bun 1.5.0 and Safe-chain 1.5.32. Refresh the lockfile and lint dependencies.
+
+### Fixed
+
+- Keep optional WebDriver BiDi imports out of the CLI bundle after Playwright changed its import paths.
+- Preserve Svelte diagnostics with TypeScript 7.1.2, the Svelte content mapper, and svelte-check 4.8.2.
+- Restore the verified Git Plugin files and modes in promotion tests so they also cover a newer CLI candidate.
+
 ## [0.3.12] - 2026-12-19
 
 ### Changed

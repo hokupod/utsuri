@@ -1,14 +1,14 @@
 {
   "schemaVersion": "1.2",
-  "dependencyBaselineSha256": "79be31e60148b2345f87c8b2dcbe17daa3c7aa21176fded3911003ec22f5a5c3",
-  "productionDependencySha256": "d552bdf7ef72036d5a84a8164cba1d093847006eb30f4db23c28876f5de01f9b",
+  "dependencyBaselineSha256": "95ed250b31f985aac933dbc3d6cb22a5ef1f8fba863f1e9af3a90a4c800d0046",
+  "productionDependencySha256": "5c0397aadf80c58b3c23f712b5cff4af3127b8f4bbdf81c5c1d11b9d07b77d7f",
   "packages": [
     {
-      "checksum": "SHA256:38d23a0d5287fa90b957006ec039df5b55ebdb24fabfaa2c77231f54995cbbe9",
+      "checksum": "SHA256:99e2c8056a5ffc09d8c48c712884fb266aba4a1611062ba6bf58da80259dba95",
       "license": "AGPL-3.0-or-later",
       "name": "utsuri-workspace",
       "packageVerificationCode": null,
-      "version": "0.3.12"
+      "version": "0.3.13"
     },
     {
       "checksum": "SHA512:4e16e58be3a53a3fa230f60505505f2773a60809da4b2367e0cd6fcfd4fa1a46b926df5b6bf1c8479ea3a32eb9b58ea4c7f142179557341f35f58eff194ac118",

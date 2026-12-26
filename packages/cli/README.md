@@ -25,7 +25,7 @@ Use it when a code or UI change needs a durable report, a clear list of review g
 <!-- availability:git-marketplace-cli-and-plugin-public -->
 <!-- support-contract:macos-linux-windows-unsupported -->
 
-The Git Plugin keeps using its pinned CLI version until promotion, even when a new CLI release updates bundled dependencies.
+The CLI and aggregate Plugin candidate includes an updated version of Playwright. The Git Plugin keeps its published CLI pin until promotion.
 
 The current CLI and Git Plugin are published and have passed public-source installation, MCP, and lifecycle checks. The release guide and runtime compatibility record retain the exact source commits, host versions, and verification scope.
 

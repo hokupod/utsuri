@@ -1,5 +1,6 @@
 # Utsuri release and distribution guide
 
+- **Release candidate** for the CLI and aggregate Plugin is `0.3.13`.
 - **Published release** includes the npm CLI `0.3.12` and the aggregate Plugin in [GitHub Release `v0.3.12`](https://github.com/hokupod/utsuri/releases/tag/v0.3.12).
 - **Verified public Git Plugin** `0.3.12` from [PR #188](https://github.com/hokupod/utsuri/pull/188) pins `@utsu-ri/cli@0.3.12` on both hosts.
 - **Publisher**: `hokupod`
@@ -115,8 +116,8 @@ Required repository configuration mirrors Kyoso:
 1. Merge the verified CLI/aggregate candidate to `main`, retaining the unchanged verified public Git Plugin, and require successful exact-main CI.
 2. Use the existing protected GitHub Actions OIDC publisher. Local npm login, a local token, and an authenticated trusted-publisher settings query are not prerequisites. Confirm the five package identities and target-version availability through public registry metadata; never change publisher permissions or fall back to a local publish when Actions rejects publication.
 3. Run the manual Distribution Candidate workflow on the exact `main` commit. Verify the exact run SHA and successful four-platform candidate before tagging.
-4. Confirm that none of the five `0.3.12` versions already exists. If one exists, reconcile its registry integrity against the approved candidate before continuing.
-5. Create annotated tag `v0.3.12` at the still-current exact `main` commit and push only that tag through the existing owner-authorized role.
+4. Confirm that none of the five `0.3.13` versions already exists. If one exists, reconcile its registry integrity against the approved candidate before continuing.
+5. Create annotated tag `v0.3.13` at the still-current exact `main` commit and push only that tag through the existing owner-authorized role.
 6. Approve the protected `release` environment. The workflow publishes the four helpers before the CLI, verifies every registry integrity, runs native `npx` and `bunx` smoke, and creates the immutable GitHub Release. An actual rejection stops publication; do not create credentials or use another route.
 7. Verify the published tag, five package integrities, provenance, and release assets. The Git Plugin continues to execute its previous verified public pin throughout this phase.
 8. Run post-publication promotion below, normally merge its separately verified source PR, then perform public Git-source installation and new-process runtime checks before declaring synchronized availability.
