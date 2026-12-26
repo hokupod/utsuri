@@ -1,8 +1,7 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
-  cpSync,
   lstatSync,
   mkdirSync,
   mkdtempSync,
@@ -36,27 +35,70 @@ afterEach(() => {
   }
 });
 
-function fixtureRoot(): string {
+function fixtureRoot(): { root: string; version: string } {
   const root = mkdtempSync(join(tmpdir(), "utsuri-plugin-promotion-test-"));
   temporaryRoots.push(root);
   for (const relativePath of [
     "package.json",
     "packages/cli/package.json",
-    ".agents/plugins/marketplace.json",
-    ".claude-plugin/marketplace.json",
-    "docs/assets/utsuri.jpg",
-    "docs/compatibility/plugin-runtime.json"
+    "docs/assets/utsuri.jpg"
   ]) {
     copyFile(relativePath, root);
   }
-  cpSync(join(repositoryRoot, "plugins", "utsuri"), join(root, "plugins", "utsuri"), {
-    recursive: true,
-    dereference: false
-  });
   for (const relativePath of canonicalSkillFiles) {
     copyFile(`skills/utsuri-review/${relativePath}`, root);
   }
-  return root;
+  const version = restorePublishedSurface(root);
+  return { root, version };
+}
+
+function restorePublishedSurface(root: string): string {
+  const git = (args: string[]) => execFileSync("git", ["-C", repositoryRoot, ...args]);
+  const anchor = JSON.parse(
+    git(["show", "origin/main:docs/compatibility/plugin-runtime.json"]).toString("utf8")
+  ).publicGitVerification;
+  const paths = [
+    "plugins/utsuri",
+    ".agents/plugins/marketplace.json",
+    ".claude-plugin/marketplace.json",
+    "docs/compatibility/plugin-runtime.json"
+  ];
+  const entries = git(["ls-tree", "-r", "-z", anchor.sourceCommit, "--", ...paths])
+    .toString("utf8")
+    .split("\0")
+    .filter(Boolean);
+  for (const entry of entries) {
+    const match = /^(100644|100755) blob ([a-f0-9]{40})\t(.+)$/u.exec(entry);
+    if (!match) throw new Error("Published fixture requires regular Git blobs");
+    const [, mode, objectId, relativePath] = match;
+    if (!mode || !objectId || !relativePath) throw new Error("Incomplete published fixture entry");
+    const destination = join(root, relativePath);
+    mkdirSync(dirname(destination), { recursive: true });
+    writeFileSync(destination, git(["cat-file", "blob", objectId]), {
+      mode: Number.parseInt(mode.slice(3), 8)
+    });
+  }
+  const compatibilityPath = join(root, "docs/compatibility/plugin-runtime.json");
+  const compatibility = JSON.parse(readFileSync(compatibilityPath, "utf8"));
+  compatibility.publicGitVerification = anchor;
+  writeFileSync(compatibilityPath, `${JSON.stringify(compatibility, null, 2)}\n`);
+
+  const parts = anchor.pluginVersion.split(".");
+  parts[2] = String(BigInt(parts[2]) + 1n);
+  const version = parts.join(".");
+  for (const relativePath of ["package.json", "packages/cli/package.json"]) {
+    const target = join(root, relativePath);
+    const manifest = JSON.parse(readFileSync(target, "utf8"));
+    manifest.version = version;
+    writeFileSync(target, `${JSON.stringify(manifest, null, 2)}\n`);
+  }
+  expect(verifyPluginDistribution({ root })).toMatchObject({
+    pluginVersion: anchor.pluginVersion,
+    cliVersion: anchor.pluginVersion,
+    sourceCliVersion: version,
+    publicationStage: "cli-candidate-with-published-git-plugin"
+  });
+  return version;
 }
 
 function copyFile(relativePath: string, root: string): void {
@@ -66,15 +108,6 @@ function copyFile(relativePath: string, root: string): void {
   writeFileSync(destination, readFileSync(source), {
     mode: lstatSync(source).mode & 0o777
   });
-}
-
-function setReleaseVersion(root: string, version: string): void {
-  for (const relativePath of ["package.json", "packages/cli/package.json"]) {
-    const target = join(root, relativePath);
-    const manifest = JSON.parse(readFileSync(target, "utf8"));
-    manifest.version = version;
-    writeFileSync(target, `${JSON.stringify(manifest, null, 2)}\n`);
-  }
 }
 
 function treeDigest(root: string): string {
@@ -169,38 +202,36 @@ describe("Plugin promotion", () => {
   });
 
   test("dry-run accepts controlled version skew and writes zero bytes", async () => {
-    const root = fixtureRoot();
-    setReleaseVersion(root, "0.3.8");
+    const { root, version } = fixtureRoot();
     const before = treeDigest(root);
     const lines: string[] = [];
     const result = await runPluginPromotion(
-      { version: "0.3.8", write: false },
+      { version, write: false },
       { root, verifyPublished: verifiedPublished, log: (line: string) => lines.push(line) }
     );
     expect(result.action).toBe("dry-run");
     expect(treeDigest(root)).toBe(before);
-    expect(lines.join("\n")).toContain("@utsu-ri/cli@0.3.8");
+    expect(lines.join("\n")).toContain(`@utsu-ri/cli@${version}`);
   });
 
   test("write atomically updates every synchronized Plugin version", async () => {
-    const root = fixtureRoot();
-    setReleaseVersion(root, "0.3.8");
+    const { root, version } = fixtureRoot();
     const result = await runPluginPromotion(
-      { version: "0.3.8", write: true },
+      { version, write: true },
       { root, verifyPublished: verifiedPublished, log: () => undefined }
     );
     expect(result.action).toBe("updated");
     expect(verifyPluginDistribution({ root })).toMatchObject({
-      pluginVersion: "0.3.8",
-      cliVersion: "0.3.8"
+      pluginVersion: version,
+      cliVersion: version,
+      publicationStage: "synchronized"
     });
     expect(transactionArtifacts(root)).toEqual([]);
   });
 
   test("scopes in-flight backup exclusion to the exact verified transaction", () => {
-    const root = fixtureRoot();
-    setReleaseVersion(root, "0.3.8");
-    const updates = createPromotionUpdates({ version: "0.3.8" }, root);
+    const { root, version } = fixtureRoot();
+    const updates = createPromotionUpdates({ version }, root);
     const written = writeUpdatesAtomically(updates);
     expect(() => verifyPluginDistribution({ root })).toThrow("Git Plugin inventory mismatch");
     expect(() =>
@@ -212,13 +243,12 @@ describe("Plugin promotion", () => {
   });
 
   test("post-write verification failure restores every original byte", async () => {
-    const root = fixtureRoot();
-    setReleaseVersion(root, "0.3.8");
+    const { root, version } = fixtureRoot();
     const before = treeDigest(root);
     let verificationCalls = 0;
     await expect(
       runPluginPromotion(
-        { version: "0.3.8", write: true },
+        { version, write: true },
         {
           root,
           verifyPublished: verifiedPublished,
@@ -232,13 +262,14 @@ describe("Plugin promotion", () => {
       )
     ).rejects.toThrow("original bytes were restored");
     expect(treeDigest(root)).toBe(before);
-    expect(() => verifyPluginDistribution({ root, allowRootReleaseSkew: true })).not.toThrow();
+    expect(verifyPluginDistribution({ root }).publicationStage).toBe(
+      "cli-candidate-with-published-git-plugin"
+    );
   });
 
   test("preimage changes abort before overwriting the changed file", () => {
-    const root = fixtureRoot();
-    setReleaseVersion(root, "0.3.8");
-    const updates = createPromotionUpdates({ version: "0.3.8" }, root);
+    const { root, version } = fixtureRoot();
+    const updates = createPromotionUpdates({ version }, root);
     const target = updates.find((entry) => !entry.current.equals(entry.next));
     expect(target).toBeDefined();
     writeFileSync(target!.path, "operator change\n");
@@ -247,9 +278,8 @@ describe("Plugin promotion", () => {
   });
 
   test("an edit after the preimage check is displaced, detected, and restored without overwrite", () => {
-    const root = fixtureRoot();
-    setReleaseVersion(root, "0.3.8");
-    const updates = createPromotionUpdates({ version: "0.3.8" }, root);
+    const { root, version } = fixtureRoot();
+    const updates = createPromotionUpdates({ version }, root);
     const target = updates.find((entry) => !entry.current.equals(entry.next));
     expect(target).toBeDefined();
     let edited = false;
@@ -274,10 +304,9 @@ describe("Plugin promotion", () => {
   });
 
   test("a displacement durability failure restores the target and cleans staged artifacts", () => {
-    const root = fixtureRoot();
-    setReleaseVersion(root, "0.3.8");
+    const { root, version } = fixtureRoot();
     const before = treeDigest(root);
-    const updates = createPromotionUpdates({ version: "0.3.8" }, root);
+    const updates = createPromotionUpdates({ version }, root);
     let failed = false;
     expect(() =>
       writeUpdatesAtomically(updates, {
@@ -294,10 +323,9 @@ describe("Plugin promotion", () => {
   });
 
   test("an install-next failure restores the displaced target without replacement", () => {
-    const root = fixtureRoot();
-    setReleaseVersion(root, "0.3.8");
+    const { root, version } = fixtureRoot();
     const before = treeDigest(root);
-    const updates = createPromotionUpdates({ version: "0.3.8" }, root);
+    const updates = createPromotionUpdates({ version }, root);
     let failed = false;
     expect(() =>
       writeUpdatesAtomically(updates, {
@@ -313,9 +341,8 @@ describe("Plugin promotion", () => {
   });
 
   test("rollback preserves a target concurrently recreated before install-next", () => {
-    const root = fixtureRoot();
-    setReleaseVersion(root, "0.3.8");
-    const updates = createPromotionUpdates({ version: "0.3.8" }, root);
+    const { root, version } = fixtureRoot();
+    const updates = createPromotionUpdates({ version }, root);
     const target = updates.find((entry) => !entry.current.equals(entry.next));
     expect(target).toBeDefined();
     let failure = "";
@@ -344,15 +371,14 @@ describe("Plugin promotion", () => {
   });
 
   test("rollback preserves an edit after its match check and retains the original backup", async () => {
-    const root = fixtureRoot();
-    setReleaseVersion(root, "0.3.8");
+    const { root, version } = fixtureRoot();
     let verificationCalls = 0;
     let conflictingEntry:
       { path: string; current: Buffer; next: Buffer; mode: number; backup: string } | undefined;
     let failure = "";
     try {
       await runPluginPromotion(
-        { version: "0.3.8", write: true },
+        { version, write: true },
         {
           root,
           verifyPublished: verifiedPublished,
