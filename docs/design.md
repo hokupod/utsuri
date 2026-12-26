@@ -14,7 +14,7 @@
 - **Implementation language**: TypeScript
 - **Development environment**: Bun
 - **Report UI**: a static application built with Svelte
-- **Maintenance publication**: The CLI, aggregate Plugin, and Git Plugin are published at `0.3.12`. Both hosts passed public Git installation and lifecycle checks.
+- **Maintenance publication**: The CLI and aggregate Plugin candidate is `0.3.13`. The published CLI, aggregate Plugin, and verified Git Plugin remain at `0.3.12`.
 - **v4.2 changes**: publish the reviewed dependency and toolchain updates through the two-phase release process, with both Git MCP pins fixed to the verified public CLI `@utsu-ri/cli@0.3.12`.
 
 ---
@@ -971,7 +971,7 @@ Development source lives under `packages/`. At release time, bundle it as one No
 ```json
 {
   "name": "utsuri",
-  "version": "0.3.12",
+  "version": "0.3.13",
   "description": "Evidence-based visual change review for Codex and Claude Code",
   "skills": "./skills/"
 }
@@ -983,7 +983,7 @@ Development source lives under `packages/`. At release time, bundle it as one No
 {
   "name": "utsuri",
   "displayName": "Utsuri",
-  "version": "0.3.12",
+  "version": "0.3.13",
   "description": "Evidence-based visual change review for Codex and Claude Code",
   "author": {
     "name": "hokupod",
