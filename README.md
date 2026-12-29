@@ -25,7 +25,7 @@ Use it when a code or UI change needs a durable report, a clear list of review g
 <!-- availability:git-marketplace-cli-and-plugin-public -->
 <!-- support-contract:macos-linux-windows-unsupported -->
 
-The CLI and aggregate Plugin candidate updates the TypeScript declarations for review data. The JSON schemas and the CLI version used by the published Git Plugin are unchanged.
+This repository updates the TypeScript declarations for review data. These source declarations are not distributed in the CLI or aggregate Plugin. The JSON schemas and the CLI version used by the published Git Plugin are unchanged.
 
 The current CLI and Git Plugin are published and have passed public-source installation, MCP, and lifecycle checks. The release guide and runtime compatibility record retain the exact source commits, host versions, and verification scope.
 
