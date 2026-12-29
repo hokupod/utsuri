@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "toolVersion": "0.3.13",
-  "sourceHash": "ffa699db0df064e6a61c06a103f3e84ecfa7718b39327e938df8a3b7bb7eb774",
+  "sourceHash": "fd50c122d7918371935325f00020a9adf778e6d1ffb313219df583f8ca6ef9c5",
   "sourceHashes": {
     "packages/adapters/generic/src/index.ts": "0fb851c88f14187773d97373b9d848e831abb629bb4b1834c4393f29917c4169",
     "packages/adapters/playwright/src/index.ts": "7714950f8fbcc160493e649a13e2c96d2843530307150357c30b9155c42b6081",
@@ -57,7 +57,7 @@
     "packages/report-builder/src/schema-assets.ts": "ef080b08889e19f291d92f260fc4f731b1505552c5f3481734de9c6414d0c23a",
     "packages/report-model/src/index.ts": "38ba6c90d0404cacc4d738adccbfd7daf0a2c5cfef40178842c776945db226f2",
     "packages/report-model/src/validator.ts": "c6944b0bb97942e2332634b0fded31f7bfadde2612e4531314202d5415332f25",
-    "packages/review-inbox/src/index.ts": "1cc8bdae5fb0f8c4917b1379f9137aaa15815757401a97d1fdd21022981735b2",
+    "packages/review-inbox/src/index.ts": "7e23ac6f36380175d51e8b8caa699dbfa9e5a14b906f2da63200e02310a4789c",
     "packages/review-mcp-server/src/index.ts": "14f49c4e23ee9c9922b723b58e2cc6944f824ecc297e6375f45864a89c85d4cd",
     "packages/review-mcp-server/src/run-registry.ts": "7bdb8aa633b7757bce50652ae8a64636b805622ab9b85de8e5a1c94d2a5809ca",
     "packages/review-state/src/anchors.ts": "77b2f3e8496c77300e4e96a01b8f50671f9d25d80d0b624a60adf755a8bfb7d2",

@@ -1,8 +1,6 @@
 /* Generated from schemas/feedback-batch.schema.json. Do not edit directly. */
 
-export type FeedbackBatch = {
-  [k: string]: any;
-} & {
+export interface FeedbackBatch {
   id: string;
   reportId: string;
   origin: Origin;
@@ -59,18 +57,15 @@ export type FeedbackBatch = {
   submittedAt?: string;
   consumedAt?: string;
   answeredAt?: string;
-};
-export type Origin = {
-  [k: string]: any;
-} & {
+}
+export interface Origin {
   host: "codex" | "claude-code" | "unknown";
   sessionRef?: string;
   projectFingerprint: string;
   reportId: string;
   bindingMode: "direct-same-session" | "return-to-session" | "unbound";
   createdAt: string;
-};
-
+}
 export interface Item {
   id: string;
   threadId: string;

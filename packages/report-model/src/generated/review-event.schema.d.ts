@@ -1,8 +1,6 @@
 /* Generated from schemas/review-event.schema.json. Do not edit directly. */
 
-export type ReviewEvent = {
-  [k: string]: any;
-} & {
+export interface ReviewEvent {
   schemaVersion: "1.0";
   id: string;
   reportId: string;
@@ -306,8 +304,7 @@ export type ReviewEvent = {
   deliveryMode?: "direct-same-session" | "return-to-session" | "export-only";
   answerUnread?: boolean;
   originSessionMatched?: boolean;
-};
-
+}
 export interface ReviewAnchor {
   type: "change" | "file" | "hunk" | "line-range" | "visual-target" | "visual-region" | "finding" | "verification-gap";
   ref: string;
