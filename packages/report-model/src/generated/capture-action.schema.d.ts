@@ -2,21 +2,33 @@
 
 export type CaptureAction =
   Click | Hover | Focus | Fill | Press | SelectOption | Check | Uncheck | WaitFor | AssertVisible | AssertText;
-export type Locator = {
-  [k: string]: any;
-} & Locator1 & {
-    by?: "role" | "label" | "testId" | "text" | "css";
-    role?: string;
-    name?: string;
-    label?: string;
-    testId?: string;
-    text?: string;
-    selector?: string;
-    exact?: boolean;
-  };
-export type Locator1 = {
-  [k: string]: any;
+export type Locator = Locator1 & {
+  by?: "role" | "label" | "testId" | "text" | "css";
+  role?: string;
+  name?: string;
+  label?: string;
+  testId?: string;
+  text?: string;
+  selector?: string;
+  exact?: boolean;
 };
+export type Locator1 =
+  | {
+      role: string;
+      name: string;
+    }
+  | {
+      label: string;
+    }
+  | {
+      testId: string;
+    }
+  | {
+      text: string;
+    }
+  | {
+      selector: string;
+    };
 
 export interface Click {
   click: LocatorPayload;

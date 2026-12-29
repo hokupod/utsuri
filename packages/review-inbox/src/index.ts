@@ -5,6 +5,7 @@ import type {
   FeedbackBatch,
   OriginSessionBinding,
   ReviewAnswer,
+  ReviewEvent,
   ReviewThread
 } from "@utsu-ri/report-model";
 import { assertArtifact } from "@utsu-ri/report-model";
@@ -552,7 +553,7 @@ export async function storeFeedbackBatch(
     {
       type: "feedback-batch.stored",
       batchId: batch.id,
-      threadIds: batch.items.map((item) => item.threadId),
+      threadIds: batch.items.map((item) => item.threadId) as Required<ReviewEvent>["threadIds"],
       itemCount: batch.items.length,
       deliveryMode: batch.deliveryMode
     },
@@ -691,7 +692,7 @@ export async function postFeedbackAnswers(
   if (!entry) inboxError("FEEDBACK_BATCH_MISSING", `Feedback Batch is missing: ${batchId}`);
   const batch = readBatch(store, batchId, entry);
   assertOriginSessionMatch(batch.origin, current);
-  const expectedIds = batch.items.map((item) => item.id).sort();
+  const expectedIds = batch.items.map((item) => item.id).sort() as Required<ReviewEvent>["itemIds"];
   const answerIds = answers.map((answer) => answer.itemId).sort();
   if (
     answers.length !== batch.items.length ||
