@@ -1,8 +1,8 @@
 # Utsuri release and distribution guide
 
-- **Release candidate** for the CLI and aggregate Plugin is `0.3.14`.
-- **Published release** includes the npm CLI `0.3.13` and the aggregate Plugin in [GitHub Release `v0.3.13`](https://github.com/hokupod/utsuri/releases/tag/v0.3.13).
-- **Verified public Git Plugin** `0.3.13` from [PR #191](https://github.com/hokupod/utsuri/pull/191) pins `@utsu-ri/cli@0.3.13` on both hosts.
+- **Published release** includes the npm CLI `0.3.14` and the aggregate Plugin in [GitHub Release `v0.3.14`](https://github.com/hokupod/utsuri/releases/tag/v0.3.14).
+- **Proposed Git Plugin** `0.3.14` pins `@utsu-ri/cli@0.3.14` in both MCP configurations.
+- **Last verified public Git Plugin** is `0.3.13` from [PR #191](https://github.com/hokupod/utsuri/pull/191). Verification of `0.3.14` requires a merge followed by independent live installation and runtime checks on Codex and Claude Code.
 - **Publisher**: `hokupod`
 - **npm maintainer**: `hokupod-npm`
 - **License**: `AGPL-3.0-or-later`
@@ -17,7 +17,7 @@ Dependency maintenance may repair reviewed generated artifacts using the bounded
 
 `.github/workflows/release.yml` runs only after an operator pushes an annotated `v*` tag. It requires the tag to match the root and CLI versions and to point to the exact `origin/main` commit. Registry writes are confined to its protected `release` environment and use GitHub OIDC trusted publishing without an npm token.
 
-The protected tag workflow published all five npm packages at `0.3.13`. Tag creation and release-environment approval remain separate operator actions. A missing package identity or trusted-publisher configuration is release drift: stop and restore the protected configuration instead of falling back to a manual publish.
+The protected tag workflow published all five npm packages at `0.3.14`. Tag creation and release-environment approval remain separate operator actions. A missing package identity or trusted-publisher configuration is release drift: stop and restore the protected configuration instead of falling back to a manual publish.
 
 ## Two distribution surfaces and authorization
 
@@ -32,7 +32,7 @@ The previous Git Plugin is checked against its own published canonical Skill and
 
 After the target CLI is publicly verified, the promotion workflow and local `plugin-promote.mjs --version VERSION --write` transaction verify that exact public version before changing Git Plugin manifests, pin, generated Skill, catalogs, and distribution identity together. The source-change PR requires fresh CI and another exact-public-pin smoke. Public Git verification then records the promoted source commit, which may follow the annotated CLI release tag. Final synchronized availability requires both phases and live installation verification; no source change alone authorizes publication or promotion.
 
-The root `package.json` sets the CLI and aggregate Plugin version. The Git Plugin manifests and `distribution` in the [runtime record](compatibility/plugin-runtime.json) identify the public Git Plugin `0.3.13`. The `publicGitVerification` entry records the independent installation checks at commit `92a381b7` with `@utsu-ri/cli@0.3.13`. The public Git record binds the promoted source commit separately from its immutable CLI release tag. Complete SemVer is mandatory. Verification rejects `latest`, tags, ranges, and workspace specifiers.
+The root `package.json` sets the CLI and aggregate Plugin version. The Git Plugin manifests and `distribution` in the [runtime record](compatibility/plugin-runtime.json) identify the proposed Git Plugin `0.3.14`. The `publicGitVerification` entry records the independent installation checks at commit `92a381b7` with `@utsu-ri/cli@0.3.13`. The public Git record binds the promoted source commit separately from its immutable CLI release tag. Complete SemVer is mandatory. Verification rejects `latest`, tags, ranges, and workspace specifiers.
 
 ## Package identities
 
@@ -116,8 +116,8 @@ Required repository configuration mirrors Kyoso:
 1. Merge the verified CLI/aggregate candidate to `main`, retaining the unchanged verified public Git Plugin, and require successful exact-main CI.
 2. Use the existing protected GitHub Actions OIDC publisher. Local npm login, a local token, and an authenticated trusted-publisher settings query are not prerequisites. Confirm the five package identities and target-version availability through public registry metadata; never change publisher permissions or fall back to a local publish when Actions rejects publication.
 3. Run the manual Distribution Candidate workflow on the exact `main` commit. Verify the exact run SHA and successful four-platform candidate before tagging.
-4. Confirm that none of the five `0.3.14` versions already exists. If one exists, reconcile its registry integrity against the approved candidate before continuing.
-5. Create annotated tag `v0.3.14` at the still-current exact `main` commit and push only that tag through the existing owner-authorized role.
+4. Read the target SemVer from the verified candidate and confirm that it matches the root and CLI versions at the exact `main` commit. Confirm that none of the five target package versions already exists. If one exists, reconcile its registry integrity against the approved candidate before continuing.
+5. Confirm the corresponding `v<version>` tag does not exist; create the annotated tag at the still-current exact `main` commit and push only that tag through the existing owner-authorized role. If the tag already exists, follow the immutable-tag recovery procedure below instead of moving or recreating it.
 6. Approve the protected `release` environment. The workflow publishes the four helpers before the CLI, verifies every registry integrity, runs native `npx` and `bunx` smoke, and creates the immutable GitHub Release. An actual rejection stops publication; do not create credentials or use another route.
 7. Verify the published tag, five package integrities, provenance, and release assets. The Git Plugin continues to execute its previous verified public pin throughout this phase.
 8. Run post-publication promotion below, normally merge its separately verified source PR, then perform public Git-source installation and new-process runtime checks before declaring synchronized availability.
