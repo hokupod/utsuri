@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "generator": "scripts/plugin-distribution.mjs",
-  "cliPackagePin": "@utsu-ri/cli@0.3.13",
+  "cliPackagePin": "@utsu-ri/cli@0.3.14",
   "canonicalSha256": "eb1097f17dc4e50fa231e732397416229b3e066ff4f7274111513ca3b31cc11b",
   "files": {
     "SKILL.md": {
       "sourceSha256": "dfa193569c947abfb4b9a81f3ae77511b904133aad8965af85f54306839aad3e",
-      "generatedSha256": "706e732c5fe8435c9aa1eb38a1f9284b3e88cd9ae5b6ef030e0ce07e6619db43"
+      "generatedSha256": "397a8573e1ebcc022957115cda79f45a8ee2319dc3e7005c9455016274e255b6"
     },
     "agents/openai.yaml": {
       "sourceSha256": "cec07fd1b327d962f7f26ac944a7c099804d646180e637497e89728bd3898841",
@@ -14,11 +14,11 @@
     },
     "references/capture-modes.md": {
       "sourceSha256": "1f2ade08185b0ecd20162d49da15e9370b9e9c77213ab3d6a373ce5192d7cdca",
-      "generatedSha256": "ac69a4fc3a85742db70107b47f428685afb5b23e0d91036f5bdc4e6099cd02a9"
+      "generatedSha256": "10e1712b1bae3f82fa2981d430c0ad2b3110df01ac13b59e0977684199823c28"
     },
     "references/cli-contract.md": {
       "sourceSha256": "c1ff0b52787323968f7bc6763cd7eaecb802f217db6578e61934624022ad169d",
-      "generatedSha256": "6d50ab7005c4197c9303ae27412b93e7015b642632ca2291c6c062e22bda8202"
+      "generatedSha256": "69dafca765350ed16b83577ab4615ddc5204202357c75093ab381fbb19719f69"
     },
     "references/distribution.md": {
       "sourceSha256": "9dbb0a25fd092e2d4eabad98a7c8139f17b7ab5141edb3d5496a2fd20a29507f",
@@ -30,11 +30,11 @@
     },
     "references/feedback.md": {
       "sourceSha256": "2eac33f41d27d9a8f9d59bb3c41b0ec5a48c01d65664922043ff4ecf4ae656df",
-      "generatedSha256": "b2a441b514213940e9e649066ac4b02c8d5e647ead19f3c1825ac48fdf14f802"
+      "generatedSha256": "a79fddafc157c24ce7d1083dae924773ae65278546ecbfd051d6b58dbdfa4ecd"
     },
     "references/review-state.md": {
       "sourceSha256": "802687df68bea76e7b7f70229fe80c3906df5892a3aa6c83345b935842ec2a70",
-      "generatedSha256": "5da4d14b3352195c5cee7c0cd63f4ac1a6327af94502f80c937626b003c80750"
+      "generatedSha256": "b25eb11ff9ce733848e2935035616b741c43694c012d46a9c767510c116ff29f"
     },
     "references/security.md": {
       "sourceSha256": "a622a6d53aaf5ff3ddccde5d18ddfb2b3738251a0c2424975be809f3c4168ba5",
