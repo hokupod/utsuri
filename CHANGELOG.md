@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.14] - 2026-12-29
+
+### Changed
+
+- Regenerate TypeScript declarations with `json-schema-to-typescript` 17.0.2. Locator types now require the fields specified by the existing JSON schema.
+- Preserve the 20-item limit in the types for feedback batch events. Runtime validation is unchanged.
+
 ## [0.3.13] - 2026-12-26
 
 ### Changed

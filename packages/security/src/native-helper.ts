@@ -13,7 +13,7 @@ export const nativeHelperTargets = [
 ] as const;
 export type NativeHelperTarget = (typeof nativeHelperTargets)[number];
 
-export const nativeHelperPackageVersion = "0.3.13";
+export const nativeHelperPackageVersion = "0.3.14";
 
 interface NativeHelperIntegrity {
   schemaVersion: "1.0";
