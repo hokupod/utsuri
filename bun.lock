@@ -75,7 +75,7 @@
     },
     "packages/cli": {
       "name": "@utsu-ri/cli",
-      "version": "0.3.13",
+      "version": "0.3.14",
       "bin": {
         "utsuri": "dist/utsuri.mjs",
       },

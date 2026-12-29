@@ -5,15 +5,15 @@
     "creators": ["Tool: Utsuri SBOM generator 1"]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://github.com/hokupod/utsuri/sbom/0.3.13/5c0397aadf80c58b3c23f712b5cff4af3127b8f4bbdf81c5c1d11b9d07b77d7f",
-  "name": "utsuri-0.3.13",
+  "documentNamespace": "https://github.com/hokupod/utsuri/sbom/0.3.14/60c0f91ebb0f6125522cb979a3c3c67691012096082a519426f659e11c2d8da8",
+  "name": "utsuri-0.3.14",
   "packages": [
     {
-      "SPDXID": "SPDXRef-Package-utsuri-workspace-0.3.13",
+      "SPDXID": "SPDXRef-Package-utsuri-workspace-0.3.14",
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "99e2c8056a5ffc09d8c48c712884fb266aba4a1611062ba6bf58da80259dba95"
+          "checksumValue": "12a1b883637198db186d92081dc7fb9d07a10ac616abec9cfa21c22b8c60a9ec"
         }
       ],
       "downloadLocation": "NOASSERTION",
@@ -21,7 +21,7 @@
       "licenseConcluded": "AGPL-3.0-or-later",
       "licenseDeclared": "AGPL-3.0-or-later",
       "name": "utsuri-workspace",
-      "versionInfo": "0.3.13"
+      "versionInfo": "0.3.14"
     },
     {
       "SPDXID": "SPDXRef-Package-ajv-8.20.0",
@@ -242,7 +242,7 @@
   ],
   "relationships": [
     {
-      "relatedSpdxElement": "SPDXRef-Package-utsuri-workspace-0.3.13",
+      "relatedSpdxElement": "SPDXRef-Package-utsuri-workspace-0.3.14",
       "relationshipType": "DESCRIBES",
       "spdxElementId": "SPDXRef-DOCUMENT"
     },
@@ -279,42 +279,42 @@
     {
       "relatedSpdxElement": "SPDXRef-Package-ajv-8.20.0",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.13"
+      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.14"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-ajv-formats-3.0.1",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.13"
+      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.14"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-axe-core-4.14.1",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.13"
+      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.14"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-fflate-0.8.4",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.13"
+      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.14"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-pixelmatch-8.0.0",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.13"
+      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.14"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-playwright-core-1.66.1",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.13"
+      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.14"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-pngjs-7.0.0",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.13"
+      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.14"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-yaml-2.9.1",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.13"
+      "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.14"
     }
   ],
   "spdxVersion": "SPDX-2.3"
