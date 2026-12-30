@@ -25,9 +25,9 @@ Utsuri 将 Git 变更转换为本地审查，把代码、浏览器截图、结�
 <!-- availability:git-marketplace-cli-and-plugin-public -->
 <!-- support-contract:macos-linux-windows-unsupported -->
 
-CLI 和聚合版 Plugin 的下一候选发布版本更新了用于校验审查数据的库。JSON Schema 保持不变。已发布的 Git Plugin 继续使用已发布的 CLI。
+已发布的 CLI 和聚合版 Plugin 更新了用于校验审查数据的库。JSON Schema 保持不变。
 
-当前 CLI 与 Git Plugin 已发布，并通过公开源码安装、MCP 及生命周期检查。确切的源码提交、宿主版本与验证范围记录在发布指南和 runtime compatibility record 中。
+上次验证的 Git Plugin 使用固定版本的 CLI，通过了公开源码安装、MCP 和生命周期检查。改用新版 CLI 的更新方案仍需在两个宿主上进行实际验证。
 
 CLI 与 aggregate Plugin 的发布、Git Marketplace Plugin 的更新分两个阶段验证。准备下一个候选版本时，Git Plugin 继续固定使用已验证发布的 CLI。发布状态请查看[发布指南](https://github.com/hokupod/utsuri/blob/main/docs/release.md)。
 

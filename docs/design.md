@@ -8,14 +8,14 @@
 - **CLI name**: `utsuri`
 - **Document version**: 4.2
 - **Created**: 2026-08-06
-- **Last updated**: 2026-12-29
+- **Last updated**: 2026-12-30
 - **Language**: English (canonical)
 - **Targets**: Codex / Claude Code / local CLI / CI
 - **Implementation language**: TypeScript
 - **Development environment**: Bun
 - **Report UI**: a static application built with Svelte
-- **Maintenance publication**: The CLI and aggregate Plugin candidate is `0.3.15`. The published CLI, aggregate Plugin, and verified Git Plugin remain at `0.3.14`.
-- **v4.2 changes**: Both Git MCP configurations pin `@utsu-ri/cli@0.3.14`. Codex and Claude Code passed the [public Git installation and lifecycle checks](release.md).
+- **Maintenance publication**: The npm CLI and aggregate Plugin are published at `0.3.15`. The last verified public Git Plugin remains at `0.3.14`.
+- **v4.2 changes**: The proposed Git Plugin `0.3.15` pins `@utsu-ri/cli@0.3.15` on both hosts. The [two-phase release process](release.md) requires a merge and independent live checks on Codex and Claude Code before confirming synchronized availability.
 
 ---
 
