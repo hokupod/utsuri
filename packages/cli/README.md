@@ -27,7 +27,7 @@ Use it when a code or UI change needs a durable report, a clear list of review g
 
 The published CLI and aggregate Plugin use an updated validator for review data. The JSON schemas are unchanged.
 
-The last verified Git Plugin passed public-source installation, MCP, and lifecycle checks with its pinned CLI. The proposed update to the new CLI still requires live checks on both hosts.
+The current CLI and Git Plugin are published and have passed public-source installation, MCP, and lifecycle checks. The release guide and runtime compatibility record retain the exact source commits, host versions, and verification scope.
 
 CLI/aggregate publication and Git Marketplace Plugin updates are verified in separate stages. The Git Plugin stays pinned to its verified published CLI while the next candidate is prepared. See the [release guide](https://github.com/hokupod/utsuri/blob/main/docs/release.md) for current availability.
 

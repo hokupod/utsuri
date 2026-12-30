@@ -27,7 +27,7 @@ Utsuri は Git の変更を、コード・ブラウザキャプチャ・構造�
 
 公開した CLI と集約版 Plugin では、レビュー用データを検証するライブラリを更新しました。JSON スキーマに変更はありません。
 
-検証済みの Git Plugin では、固定した CLI で公開ソースからの導入、MCP、ライフサイクル動作を確認しました。新しい CLI を使う更新案は、両ホストでの実機検証が必要です。
+現在の CLI と Git Plugin を公開し、公開 source からの導入、MCP、ライフサイクル動作を検証済みです。正確な source commit、ホストのバージョン、検証範囲は、リリースガイドと runtime compatibility record に記録しています。
 
 CLI・aggregate Plugin の公開と Git Marketplace Plugin の更新は、別々の段階で検証します。Git Plugin は公開確認済みの CLI に固定され、次の候補版を準備している間もその版を利用します。公開状況は[リリースガイド](https://github.com/hokupod/utsuri/blob/main/docs/release.md)を確認してください。
 
