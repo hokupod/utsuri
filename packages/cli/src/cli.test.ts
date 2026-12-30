@@ -75,7 +75,7 @@ describe("CLI", () => {
       ok: true,
       command: "version",
       package: "@utsu-ri/cli",
-      version: "0.3.14",
+      version: "0.3.15",
       protocolVersion: "1.1"
     });
   });

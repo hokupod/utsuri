@@ -25,7 +25,7 @@ Utsuri は Git の変更を、コード・ブラウザキャプチャ・構造�
 <!-- availability:git-marketplace-cli-and-plugin-public -->
 <!-- support-contract:macos-linux-windows-unsupported -->
 
-リポジトリ内のレビュー用データの TypeScript 型定義を更新しました。この型定義ファイルは CLI や集約版 Plugin の配布物には含まれません。JSON スキーマに変更はありません。公開済みの Git Plugin は、公開済みの CLI と同じバージョンに固定されています。
+CLI と集約版 Plugin の次のリリース候補では、レビュー用データを検証するライブラリを更新しました。JSON スキーマに変更はありません。公開済みの Git Plugin は引き続き公開済みの CLI を使用します。
 
 現在の CLI と Git Plugin を公開し、公開 source からの導入、MCP、ライフサイクル動作を検証済みです。正確な source commit、ホストのバージョン、検証範囲は、リリースガイドと runtime compatibility record に記録しています。
 

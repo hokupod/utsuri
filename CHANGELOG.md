@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.15] - 2026-12-30
+
+### Changed
+
+- Update Ajv to 8.21.0 and fast-deep-equal to 3.1.5 for report validation. The CLI and ajv-formats now use the same Ajv version.
+- Regenerate the browser validators and report assets without changing the JSON schemas.
+
 ## [0.3.14] - 2026-12-29
 
 ### Changed

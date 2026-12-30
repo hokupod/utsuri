@@ -1,5 +1,6 @@
 # Utsuri release and distribution guide
 
+- **Release candidate** for the CLI and aggregate Plugin is `0.3.15`.
 - **Published release** includes the npm CLI `0.3.14` and the aggregate Plugin in [GitHub Release `v0.3.14`](https://github.com/hokupod/utsuri/releases/tag/v0.3.14).
 - **Verified public Git Plugin** `0.3.14` from [PR #195](https://github.com/hokupod/utsuri/pull/195) pins `@utsu-ri/cli@0.3.14` on both hosts.
 - **Publisher**: `hokupod`
