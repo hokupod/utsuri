@@ -5,7 +5,7 @@
     "creators": ["Tool: Utsuri SBOM generator 1"]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://github.com/hokupod/utsuri/sbom/0.3.14/60c0f91ebb0f6125522cb979a3c3c67691012096082a519426f659e11c2d8da8",
+  "documentNamespace": "https://github.com/hokupod/utsuri/sbom/0.3.14/3db304357bf9b0c4593a72e8e57f1283979ff4e151a86c883570372936be4bdd",
   "name": "utsuri-0.3.14",
   "packages": [
     {
@@ -13,7 +13,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "12a1b883637198db186d92081dc7fb9d07a10ac616abec9cfa21c22b8c60a9ec"
+          "checksumValue": "28af7b2b33512f4307135f2915428a6d0d07e3fbb43c2a3101a397a7215b411c"
         }
       ],
       "downloadLocation": "NOASSERTION",
@@ -24,11 +24,11 @@
       "versionInfo": "0.3.14"
     },
     {
-      "SPDXID": "SPDXRef-Package-ajv-8.20.0",
+      "SPDXID": "SPDXRef-Package-ajv-8.21.0",
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "4e16e58be3a53a3fa230f60505505f2773a60809da4b2367e0cd6fcfd4fa1a46b926df5b6bf1c8479ea3a32eb9b58ea4c7f142179557341f35f58eff194ac118"
+          "checksumValue": "132974bf94cf1b4dc2f3abd1d73099d055b35648272c12a18d1730f5481ab41e272a042d8ddc8991fcf6659b442dcafc322ffc85881a1ecf1d0cde6f464c204c"
         }
       ],
       "downloadLocation": "NOASSERTION",
@@ -37,9 +37,9 @@
       "licenseDeclared": "MIT",
       "name": "ajv",
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "b3f66fdcb0928b7cc72eb9387473318b0620daf0"
+        "packageVerificationCodeValue": "ce04548d9f0a450678fa5abfc7c7395f6d1b41b7"
       },
-      "versionInfo": "8.20.0"
+      "versionInfo": "8.21.0"
     },
     {
       "SPDXID": "SPDXRef-Package-ajv-formats-3.0.1",
@@ -78,11 +78,11 @@
       "versionInfo": "4.14.1"
     },
     {
-      "SPDXID": "SPDXRef-Package-fast-deep-equal-3.1.3",
+      "SPDXID": "SPDXRef-Package-fast-deep-equal-3.1.5",
       "checksums": [
         {
           "algorithm": "SHA512",
-          "checksumValue": "7f7a90f68432f63d808417bf1fd542f75c0b98a042094fe00ce9ca340606e61b303bb04b2a3d3d1dce4760dcfd70623efb19690c22200da8ad56cd3701347ce1"
+          "checksumValue": "16d6f2a500d817a79cda82876b4552bfd8bfe8e2f2a2b9f96212f4abbd9ee1556ef089de73a51a09b44186f11596e5d7afa24edd8ffad766a387d5674b5376c1"
         }
       ],
       "downloadLocation": "NOASSERTION",
@@ -91,9 +91,9 @@
       "licenseDeclared": "MIT",
       "name": "fast-deep-equal",
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "765fba27abdad11c0d38d6211c8b642157af946b"
+        "packageVerificationCodeValue": "4ba1531274d20e30812604d6ce28d4f46bfa51cb"
       },
-      "versionInfo": "3.1.3"
+      "versionInfo": "3.1.5"
     },
     {
       "SPDXID": "SPDXRef-Package-fast-uri-3.1.8",
@@ -247,27 +247,27 @@
       "spdxElementId": "SPDXRef-DOCUMENT"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-fast-deep-equal-3.1.3",
+      "relatedSpdxElement": "SPDXRef-Package-fast-deep-equal-3.1.5",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-ajv-8.20.0"
+      "spdxElementId": "SPDXRef-Package-ajv-8.21.0"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-fast-uri-3.1.8",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-ajv-8.20.0"
+      "spdxElementId": "SPDXRef-Package-ajv-8.21.0"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-json-schema-traverse-1.0.0",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-ajv-8.20.0"
+      "spdxElementId": "SPDXRef-Package-ajv-8.21.0"
     },
     {
       "relatedSpdxElement": "SPDXRef-Package-require-from-string-2.0.2",
       "relationshipType": "DEPENDS_ON",
-      "spdxElementId": "SPDXRef-Package-ajv-8.20.0"
+      "spdxElementId": "SPDXRef-Package-ajv-8.21.0"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-ajv-8.20.0",
+      "relatedSpdxElement": "SPDXRef-Package-ajv-8.21.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Package-ajv-formats-3.0.1"
     },
@@ -277,7 +277,7 @@
       "spdxElementId": "SPDXRef-Package-pixelmatch-8.0.0"
     },
     {
-      "relatedSpdxElement": "SPDXRef-Package-ajv-8.20.0",
+      "relatedSpdxElement": "SPDXRef-Package-ajv-8.21.0",
       "relationshipType": "DEPENDS_ON",
       "spdxElementId": "SPDXRef-Package-utsuri-workspace-0.3.14"
     },

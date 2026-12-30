@@ -1,21 +1,21 @@
 {
   "schemaVersion": "1.2",
-  "dependencyBaselineSha256": "a6819485954b15792cc1069442fddc28fcadd642d0b342aa8432633b376288ec",
-  "productionDependencySha256": "60c0f91ebb0f6125522cb979a3c3c67691012096082a519426f659e11c2d8da8",
+  "dependencyBaselineSha256": "a00cfaf0c340958ab17567653dd18d6efc0697c52265a2680e9771a253742869",
+  "productionDependencySha256": "3db304357bf9b0c4593a72e8e57f1283979ff4e151a86c883570372936be4bdd",
   "packages": [
     {
-      "checksum": "SHA256:12a1b883637198db186d92081dc7fb9d07a10ac616abec9cfa21c22b8c60a9ec",
+      "checksum": "SHA256:28af7b2b33512f4307135f2915428a6d0d07e3fbb43c2a3101a397a7215b411c",
       "license": "AGPL-3.0-or-later",
       "name": "utsuri-workspace",
       "packageVerificationCode": null,
       "version": "0.3.14"
     },
     {
-      "checksum": "SHA512:4e16e58be3a53a3fa230f60505505f2773a60809da4b2367e0cd6fcfd4fa1a46b926df5b6bf1c8479ea3a32eb9b58ea4c7f142179557341f35f58eff194ac118",
+      "checksum": "SHA512:132974bf94cf1b4dc2f3abd1d73099d055b35648272c12a18d1730f5481ab41e272a042d8ddc8991fcf6659b442dcafc322ffc85881a1ecf1d0cde6f464c204c",
       "license": "MIT",
       "name": "ajv",
-      "packageVerificationCode": "b3f66fdcb0928b7cc72eb9387473318b0620daf0",
-      "version": "8.20.0"
+      "packageVerificationCode": "ce04548d9f0a450678fa5abfc7c7395f6d1b41b7",
+      "version": "8.21.0"
     },
     {
       "checksum": "SHA512:f2252a979d04511fae51c7514371c3a9ae84572a3776870bf20e5627714d7169aeeb621b90652e7bfa44c8b056f1518a2ae7133e0a9e92ce1f214d43038ca8c1",
@@ -32,11 +32,11 @@
       "version": "4.14.1"
     },
     {
-      "checksum": "SHA512:7f7a90f68432f63d808417bf1fd542f75c0b98a042094fe00ce9ca340606e61b303bb04b2a3d3d1dce4760dcfd70623efb19690c22200da8ad56cd3701347ce1",
+      "checksum": "SHA512:16d6f2a500d817a79cda82876b4552bfd8bfe8e2f2a2b9f96212f4abbd9ee1556ef089de73a51a09b44186f11596e5d7afa24edd8ffad766a387d5674b5376c1",
       "license": "MIT",
       "name": "fast-deep-equal",
-      "packageVerificationCode": "765fba27abdad11c0d38d6211c8b642157af946b",
-      "version": "3.1.3"
+      "packageVerificationCode": "4ba1531274d20e30812604d6ce28d4f46bfa51cb",
+      "version": "3.1.5"
     },
     {
       "checksum": "SHA512:19932d6544cd4693952040a85f02cd652e7150613e99535b4c1f21ffb4708764c559c05088fcd3832662d39045f543192a42c9bfc5c14494e553bce0f3e65f32",
